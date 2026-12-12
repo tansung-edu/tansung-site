@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>탄성 레이저서바이벌 · 천체 · 스마트팜</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style id="css">
+/*
+VOICE: 밝고 단정한 체험교육 회사, 말은 짧게, 글은 크게
+IDEA: 프로그램마다 한 장씩 넘겨 보는 안내 책자
+PICTURE: 첫 화면은 현장 영상, 프로그램 화면은 대표 사진
+COLOUR and TYPE: 탄성 겨자색 + 천체 남색 + 스마트팜 초록 / Noto Sans KR
+LAYOUT: 메뉴 → 처음 화면(영상·프로그램 3) ↔ 프로그램 화면(소개·진행·사진·영상) → 신청 → 문의
+*/
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141310);--soft:light-dark(#f6f3ec,#1e1c17);--ink:light-dark(#1b1a17,#f2efe8);--line:light-dark(#e6e1d6,#34312a);--mus:#d9a21b;--mus-d:light-dark(#8a6408,#f0c04a);--mus-bg:light-dark(#fbf1d6,#2c2410)}
+:root{--mute:light-dark(#5e5a52,#b3ada2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(56px,8vw,104px) 0}
+.soft{background:var(--soft)}
+h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px);font-weight:900}
+h3{font-size:23px;font-weight:700}
+.lead{color:var(--mute);margin:12px 0 0;max-width:640px}
+.tag{display:inline-block;font-size:14px;font-weight:700;color:var(--mus-d);margin-bottom:10px}
+/* nav */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+.logo{font-weight:900;font-size:22px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{width:12px;height:12px;border-radius:3px;background:var(--mus);display:block}
+.logo small{font-size:13px;font-weight:500;color:var(--mute)}
+.menu{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.menu a{text-decoration:none;font-size:15px;font-weight:500;padding:10px 12px;border-radius:8px}
+.menu a:hover{background:var(--soft)}
+.menu a.cta{background:var(--ink);color:var(--bg)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;font:700 16px "Noto Sans KR",sans-serif;text-decoration:none;border:1.5px solid var(--ink);background:none;color:var(--ink);cursor:pointer;white-space:nowrap}
+.btn.fill{background:var(--mus);border-color:var(--mus);color:#1b1a17}
+.btn:focus-visible,.menu a:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
+/* hero */
+.hero-band{position:relative;overflow:hidden;background:#100f0c;color:#fff;isolation:isolate}
+.hero-bg{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;filter:blur(28px) brightness(.42) saturate(1.2);z-index:-1}
+.hero-band::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(16,15,12,.85) 0%,rgba(16,15,12,.35) 70%,rgba(16,15,12,.2))}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(40px,6vw,80px)}
+.hero .tag{color:var(--mus)}
+.hero h1{font-size:clamp(34px,5.4vw,58px);font-weight:900;letter-spacing:-.02em}
+.hero h1 b{color:var(--mus);font-weight:900}
+.hero p{font-size:18px;color:rgba(255,255,255,.82);margin:20px 0 28px;max-width:520px}
+.btn.ghost{border-color:rgba(255,255,255,.7);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:28px 0 0}
+.chips li{font-size:14px;font-weight:500;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}
+.phone{position:relative;justify-self:center;height:clamp(440px,72vh,660px);aspect-ratio:9/16;border-radius:28px;overflow:hidden;background:#000;box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 6px rgba(255,255,255,.08)}
+.phone video{width:100%;height:100%;object-fit:cover}
+.sound{position:absolute;left:12px;bottom:12px;min-height:40px;padding:0 14px;border-radius:99px;border:0;background:rgba(0,0,0,.6);color:#fff;font:700 14px "Noto Sans KR",sans-serif;cursor:pointer;backdrop-filter:blur(4px)}
+.sound[aria-pressed=true]{background:var(--mus);color:#1b1a17}
+.slot-box{position:relative}
+.dots{position:absolute;right:12px;bottom:18px;display:flex;gap:6px}
+.dots button{width:28px;height:28px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.dots button::before{content:"";width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.5)}
+.dots button[aria-current=true]::before{background:var(--mus);width:22px;border-radius:5px}
+.hlist{grid-column:1/-1;background:rgba(255,255,255,.08);border:2px dashed var(--mus);border-radius:14px;padding:16px}
+.hlist ol{margin:8px 0 12px;padding-left:22px;display:grid;gap:8px}
+.hlist li{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hlist li span{flex:1;font-size:15px}
+.hlist button{min-height:40px;padding:0 12px;border-radius:8px;border:0;background:#fff;color:#1b1a17;font:700 14px "Noto Sans KR",sans-serif;cursor:pointer}
+.hlist .add{background:var(--mus)}
+.slot img{width:100%;height:100%;object-fit:cover}
+/* programs */
+.progs{display:grid;gap:clamp(48px,7vw,88px);margin-top:48px}
+.prog{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.prog:nth-child(even) .slot{order:2}
+.slot{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:var(--soft)}
+.prog ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.prog li{padding-left:22px;position:relative}
+.prog li::before{content:"";position:absolute;left:0;top:.7em;width:10px;height:3px;background:var(--mus)}
+.who{margin-top:20px;font-size:15px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px}
+.who b{color:var(--ink)}
+.num{display:inline-block;margin-top:6px;font-weight:700;white-space:nowrap}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:36px;padding:0;list-style:none;counter-reset:s}
+.steps li{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px 20px;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--mus);color:#1b1a17;font-weight:900;margin-bottom:12px}
+.steps b{display:block;font-size:18px}.steps span{font-size:15px;color:var(--mute)}
+/* places */
+.places{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.places span{border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-size:15px}
+.places span i{font-style:normal;color:var(--mus-d);font-weight:700;margin-right:6px;font-size:13px}
+/* gallery */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px "Noto Sans KR",sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:22px}
+.item{margin:0;position:relative;background:var(--soft);border-radius:14px;overflow:hidden}
+.item img{width:100%;aspect-ratio:1;object-fit:cover;cursor:zoom-in}
+.item video{width:100%;aspect-ratio:9/16;object-fit:contain;background:#000}
+.vgrid{grid-template-columns:repeat(auto-fill,minmax(150px,180px));gap:10px}
+.vgrid .item figcaption{padding:8px 10px;font-size:13px}
+.vgrid .ytc b{font-size:13px}
+.vgrid{align-items:stretch}
+.vgrid .item{display:flex;flex-direction:column}
+.vgrid .item video,.vgrid .item .ytc{width:100%;aspect-ratio:9/16;flex:none;object-fit:cover}
+.vgrid .item figcaption{flex:1;min-height:3.6em;line-height:1.4}
+.vgrid .item figcaption:empty{display:block}
+.ytc.hasp{position:relative;overflow:hidden;background:#000}
+.ytimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ytc.hasp .ytp,.ytc.hasp b{position:relative;z-index:1}
+.ytc.hasp b{text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.vgrid .ctl{left:6px;flex-wrap:wrap;justify-content:flex-end;z-index:2}
+.vgrid .ctl button{min-height:32px;padding:0 8px;font-size:12px}
+.item figcaption{padding:10px 14px;font-size:15px}
+.item figcaption:empty{display:none}
+.empty{color:var(--mute);padding:28px;border:1.5px dashed var(--line);border-radius:14px;text-align:center;margin-top:22px}
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
+.cards{display:grid;gap:12px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.card small{display:block;color:var(--mute);font-size:14px}
+.card a,.card strong{font-size:22px;font-weight:900;text-decoration:none;white-space:nowrap}
+.info{display:grid;gap:14px;font-size:16px;align-content:start}
+.info div{display:grid;grid-template-columns:6em minmax(0,1fr);gap:8px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.info dt{color:var(--mute)}.info dd{margin:0;overflow-wrap:anywhere}
+footer{padding:32px 0;font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+
+/* sns */
+.sns-top{display:flex;gap:2px}
+a.ico{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;text-decoration:none}
+a.ico:hover{background:var(--soft)}
+a.ico svg{width:24px;height:24px}a.ico span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.sns-youtube{color:#e4221b}.sns-blog{color:#03a94f}.sns-instagram{color:#d6297b}
+.sns-hero{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+a.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:99px;background:#fff;text-decoration:none;font-weight:700;font-size:15px}
+a.pill span{color:#1b1a17}a.pill svg{width:22px;height:22px}
+.sns-big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:24px}
+a.big{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 8px;border-radius:14px;background:var(--bg);border:1px solid var(--line);text-decoration:none;font-weight:700}
+a.big span{color:var(--ink);font-size:15px}a.big svg{width:34px;height:34px}
+a.big:hover{border-color:currentColor}
+.linked{border:2px dashed var(--mus);background:var(--mus-bg);border-radius:14px;padding:16px;margin-bottom:24px}
+body.editing .linked{display:grid!important;gap:10px}
+.linked label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.linked input{min-height:44px;font:16px "Noto Sans KR",sans-serif;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.linked .msg{margin:0;font-size:14px;color:var(--mute)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.sns-foot{display:flex}
+
+[hidden]{display:none!important}
+/* apply */
+.apply{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:start}
+#af{display:grid;gap:16px;background:var(--soft);border-radius:18px;padding:clamp(18px,3vw,32px)}
+#af label{display:grid;gap:6px;font-size:15px;font-weight:500}
+#af em,.progpick em{color:#c8371e;font-style:normal}
+#af input:not([type=checkbox]),#af select,#af textarea{width:100%;min-height:48px;font:16px "Noto Sans KR",sans-serif;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+#af input:focus,#af select:focus,#af textarea:focus{outline:3px solid var(--mus);outline-offset:0;border-color:transparent}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.progpick{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.progpick legend{font-size:15px;font-weight:500;margin-bottom:6px;padding:0}
+.progpick label{position:relative;cursor:pointer}
+.progpick input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.progpick span{display:grid;place-items:center;text-align:center;min-height:56px;padding:6px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-weight:700;font-size:15px}
+.progpick input:checked+span{border-color:var(--mus);background:var(--mus-bg);box-shadow:inset 0 0 0 1.5px var(--mus)}
+.progpick input:focus-visible+span{outline:3px solid var(--mus);outline-offset:2px}
+#af .agree{grid-template-columns:auto minmax(0,1fr);align-items:start;gap:10px;font-weight:400;font-size:14px;color:var(--mute)}
+#af .agree input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--mus)}
+.err{margin:0;color:#c8371e;font-weight:700;font-size:15px;min-height:1em}
+.big-btn{width:100%;justify-content:center;min-height:54px;font-size:17px}
+.btn.ext{margin-top:20px;border-color:#03a94f;color:#03a94f}
+.done{margin-top:28px;border:2px solid var(--mus);border-radius:18px;padding:clamp(18px,3vw,32px);background:var(--mus-bg)}
+.done pre{white-space:pre-wrap;font:15px/1.7 "Noto Sans KR",sans-serif;background:var(--bg);border-radius:12px;padding:16px;margin:16px 0}
+.done .btn{white-space:normal}.done .btn small{font-weight:500;margin-left:6px}
+@media(max-width:860px){.apply{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row2{grid-template-columns:minmax(0,1fr)}.progpick span{font-size:14px}}
+
+/* program views */
+.pv{--pc:var(--mus);--pc-d:var(--mus-d);--pc-bg:var(--mus-bg)}
+.pv-star{--pc:#5b6ee1;--pc-d:light-dark(#3446b8,#9fadff);--pc-bg:light-dark(#eceffd,#1b2040)}
+.pv-farm{--pc:#2f9a52;--pc-d:light-dark(#1f7a3e,#7fd59b);--pc-bg:light-dark(#e8f5ec,#16281c)}
+.pv .tag{color:var(--pc-d)}
+.pv-hero{color:#fff;background:#16140f}
+.pv-star .pv-hero{background:radial-gradient(1px 1px at 12% 20%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 30% 70%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 52% 32%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 68% 12%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 86% 58%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 44% 88%,#fff 50%,transparent 51%),#0e1330}
+.pv-farm .pv-hero{background:#123821}
+.pv-career{--pc:#c8371e;--pc-d:light-dark(#a82a14,#ff9a86);--pc-bg:light-dark(#fdece8,#2e1612)}
+.pv-career .pv-hero{background:#2a0f0a}.pv-career .pv-hero .tag{color:#ffab9b}.pv-career .pv-hero h1 b{color:#ffab9b}
+.pv-career .pv-slot{background:linear-gradient(135deg,#c8371e,#6e1a0d)}.pv-slot img:not([src]){display:none}
+.pv-hero .tag{color:var(--pc)}
+.pv-star .pv-hero .tag{color:#aab6ff}.pv-farm .pv-hero .tag{color:#8fe0a9}
+.pv-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center;padding-block:clamp(36px,6vw,80px)}
+.pv-hero h1{font-size:clamp(32px,5vw,52px);font-weight:900;letter-spacing:-.02em}
+.pv-hero h1 b{color:var(--pc)}.pv-star .pv-hero h1 b{color:#ffd76a}.pv-farm .pv-hero h1 b{color:#8fe0a9}
+.pv-lead{font-size:18px;color:rgba(255,255,255,.84);margin:18px 0 28px;max-width:540px}
+.pv .btn.fill{background:var(--pc);border-color:var(--pc);color:#fff}.pv-laser .btn.fill{color:#1b1a17}
+.back{display:flex;width:max-content;align-items:center;min-height:44px;margin-bottom:12px;color:rgba(255,255,255,.75);text-decoration:none;font-size:15px}
+.pv-slot{aspect-ratio:4/3;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.feats{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.feats li{border:1px solid var(--line);border-top:4px solid var(--pc);border-radius:14px;padding:20px;display:grid;gap:6px;align-content:start}
+.feats b{font-size:18px}.feats span{font-size:15px;color:var(--mute)}
+.pv .who{margin-top:28px}
+.steps.s5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.pv .steps li::before{background:var(--pc);color:#fff}.pv-laser .steps li::before{color:#1b1a17}
+.pv .places span{border-color:var(--pc);background:var(--bg)}
+.pv-cta{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.tel{display:inline-block;margin-top:10px;font-size:clamp(26px,4vw,36px);font-weight:900;color:var(--pc-d);text-decoration:none;white-space:nowrap}
+.pv .upl{border-color:var(--pc);background:var(--pc-bg)}
+.chips a{color:inherit;text-decoration:none}
+.chips li:hover{background:rgba(255,255,255,.22)}
+.menu a[aria-current=page]{background:var(--soft);font-weight:700}
+/* home cards */
+.pcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:36px}
+.pc-career .pbody{border-top-color:#c8371e}
+.pcard{display:grid;grid-template-rows:auto 1fr;border-radius:18px;overflow:hidden;border:1px solid var(--line);text-decoration:none;background:var(--bg);transition:transform .2s,box-shadow .2s}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.12)}
+.pimg{aspect-ratio:4/3;background:var(--soft);overflow:hidden}.pimg img{width:100%;height:100%;object-fit:cover}
+.pbody{display:grid;gap:6px;padding:20px 22px 24px;align-content:start;border-top:4px solid var(--mus)}
+.pc-star .pbody{border-top-color:#5b6ee1}.pc-farm .pbody{border-top-color:#2f9a52}
+.pbody .tag{margin:0}.pbody b{font-size:22px}.pbody>span:not(.tag){color:var(--mute);font-size:15px}
+.pbody em{font-style:normal;font-weight:700;margin-top:8px}
+@media(max-width:1000px){.pcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:960px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}.steps.s5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.pv-grid,.pcards{grid-template-columns:minmax(0,1fr)}.pcard{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:none}.pimg{aspect-ratio:auto;min-height:150px}.pbody{border-top:0;border-left:4px solid var(--mus)}.pc-star .pbody{border-left-color:#5b6ee1}.pc-farm .pbody{border-left-color:#2f9a52}}
+@media(max-width:600px){.feats,.steps.s5{grid-template-columns:minmax(0,1fr)}.pcard{grid-template-columns:minmax(0,1fr)}.pimg{aspect-ratio:16/9}.pbody{border-left:0;border-top:4px solid var(--mus)}.pc-star .pbody{border-top-color:#5b6ee1}.pc-farm .pbody{border-top-color:#2f9a52}.menu a{padding:10px 7px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.pcard{transition:none}.pcard:hover{transform:none}}
+
+/* page background */
+.has-bg{position:relative}
+.pv-bg,.bg-swap{display:none!important}
+/* themes */
+.themes{border-top:1px solid var(--line)}
+.th-h{margin:40px 0 0;font-size:20px}
+.thg{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.thg li{display:grid;gap:6px;align-content:start;padding:22px;border-radius:16px;background:#16140f;color:#fff}
+.thn{font-size:28px;font-weight:900;color:var(--mus);line-height:1}
+.thg b{font-size:20px}.thg span:not(.thn){font-size:15px;color:rgba(255,255,255,.78)}
+.thg em{font-style:normal;justify-self:start;margin-top:6px;font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;background:rgba(217,162,27,.18);color:#f0c04a}
+.the{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.the li{display:grid;gap:4px;padding:18px 20px;border:1px solid var(--line);border-left:4px solid var(--mus);border-radius:12px}
+.the b{font-size:17px}.the span{font-size:15px;color:var(--mute)}
+@media(max-width:860px){.thg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.thg{grid-template-columns:minmax(0,1fr)}}
+/* greeting (탄성 소개) */
+.gr{padding-top:clamp(40px,6vw,80px)}
+.gr-logo .ab-logo{width:min(300px,70vw);color:var(--ink);display:block;margin-bottom:28px}
+.gr-h{font-size:clamp(28px,4.2vw,44px);font-weight:500;line-height:1.35;letter-spacing:-.01em}
+.gr-h b{color:var(--mus-d);font-weight:900}
+.pimg img:not([src]),.gr-banner img:not([src]){background:linear-gradient(135deg,#c8371e,#6e1a0d);color:transparent}
+.gr-banner{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:4px;height:clamp(180px,24vw,320px);margin-top:clamp(28px,4vw,48px);background:var(--soft);overflow:hidden}
+.gr-banner img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.gr-body{max-width:860px;text-align:center;padding-block:clamp(64px,8vw,104px) clamp(48px,7vw,88px)}
+.gr-body h2{font-size:clamp(24px,3vw,30px);margin-bottom:24px}
+.gr-body p{margin:0 0 18px;color:var(--mute);font-size:17px;line-height:1.85}
+.gr-body p b{color:var(--ink)}
+.gr-sign{text-align:right;margin-top:36px!important;color:var(--ink)!important;font-weight:700}
+@media(max-width:600px){.gr-body{text-align:left}.gr-body br{display:none}.gr-body p{font-size:16px}}
+/* about */
+.ab-only .wrap{display:grid;place-items:center}
+.ab-logo{width:min(560px,86vw);height:auto;color:#fff}
+.ab-band.ab-only{min-height:calc(100svh - 100px)!important}
+.ab-band{background:#16140f;color:#fff;padding-block:clamp(32px,5vw,64px);min-height:calc(100vh - 65px);display:grid;align-items:center}
+.ab-band>.wrap{width:100%}
+.ab-head{text-align:center;margin-bottom:clamp(24px,4vw,40px)}
+.ab-head .tag{color:var(--mus)}
+.ab-head h1{font-size:clamp(28px,4.4vw,44px);font-weight:900}
+.ab-head p{margin:10px 0 0;color:rgba(255,255,255,.7)}
+.ab-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;height:clamp(420px,62vh,620px)}
+.ab-p{position:relative;border-radius:20px;overflow:hidden;text-decoration:none;color:#fff;background:#2a2722;isolation:isolate}
+.ab-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s}
+.ab-p::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.82) 100%)}
+.ab-p:hover img{transform:scale(1.05)}
+.ab-t{position:absolute;left:0;right:0;bottom:0;padding:24px;display:grid;gap:8px}
+.ab-t::before{content:"";width:44px;height:5px;border-radius:3px;background:var(--mus)}
+.ab-star .ab-t::before{background:#5b6ee1}.ab-farm .ab-t::before{background:#2f9a52}
+
+.ab-t b{font-size:clamp(22px,2.4vw,28px);font-weight:900}
+.ab-t>span{font-size:15px;color:rgba(255,255,255,.85)}
+.ab-t em{font-style:normal;font-weight:700;color:var(--mus)}.ab-star .ab-t em{color:#aab6ff}.ab-farm .ab-t em{color:#8fe0a9}
+@media(max-width:760px){.ab-trio{grid-template-columns:minmax(0,1fr);height:auto}.ab-p{height:240px}.ab-band{min-height:0}}
+@media(prefers-reduced-motion:reduce){.ab-p img{transition:none}}
+/* about & detail views */
+.dv-hero{background:#16140f;color:#fff;padding-block:clamp(36px,6vw,72px)}
+.dv-hero h1{font-size:clamp(32px,5vw,50px);font-weight:900;letter-spacing:-.02em}
+.dv-hero h1 b{color:var(--mus)}.dv-hero .tag{color:var(--mus)}
+.ovs{display:grid;gap:0;border-top:2px solid var(--ink)}
+.ov{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:16px;padding:26px 8px;border-bottom:1px solid var(--line);text-decoration:none;align-items:start}
+.ov:hover{background:var(--soft)}
+.ovn{font-size:clamp(28px,4vw,40px);font-weight:900;color:var(--mus);line-height:1}
+.ovt{display:grid;gap:6px}
+.ovt b{font-size:clamp(22px,3vw,28px);font-weight:900;line-height:1.3}
+.ovt b i{font-style:normal;color:var(--mus-d);display:inline-block;transition:transform .2s}
+.ov:hover .ovt b i{transform:translateX(6px)}
+.ovt>span{color:var(--mute);max-width:720px}
+.prose{max-width:860px}.prose h2{font-size:clamp(24px,3vw,30px);margin:48px 0 12px}.prose h2:first-child{margin-top:0}.prose p{margin:0}
+.mini3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mini{display:grid;gap:4px;padding:18px;border-radius:14px;border:1px solid var(--line);border-top:4px solid var(--mus);text-decoration:none}
+.mi-star{border-top-color:#5b6ee1}.mi-farm{border-top-color:#2f9a52}
+.mini span{font-size:15px;color:var(--mute)}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.checks li{padding:16px 18px;background:var(--soft);border-radius:12px}.checks b{margin-right:10px;color:var(--mus-d)}
+.hlist2{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.hi{display:grid;gap:6px;padding:20px;border:1px solid var(--line);border-left:4px solid var(--mus);border-radius:12px;align-content:start}
+.hi-star{border-left-color:#5b6ee1}.hi-farm{border-left-color:#2f9a52}
+.hi i{font-style:normal;font-size:13px;font-weight:700;color:var(--mute)}.hi b{font-size:18px}.hi span{font-size:15px;color:var(--mute)}
+.qas{max-width:860px;display:grid;gap:10px}
+.qa{border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.qa summary{cursor:pointer;padding:18px 20px;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:44px}
+.qa summary::after{content:"+";color:var(--mus-d);font-size:22px;line-height:1}
+.qa[open] summary::after{content:"−"}
+.qa p{margin:0;padding:0 20px 18px;color:var(--mute)}
+@media(max-width:860px){.hlist2,.mini3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.ov{grid-template-columns:3em minmax(0,1fr);gap:10px;padding:22px 4px}}
+@media(prefers-reduced-motion:reduce){.ovt b i{transition:none}}
+/* partners */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin-top:24px}
+.pc{position:relative;display:grid;gap:5px;justify-items:center;text-align:center;padding:12px 8px 10px;border:1px solid var(--line);border-radius:12px;align-content:start;background:var(--bg);text-decoration:none;color:var(--ink)}
+a.pc:hover{border-color:var(--mus);box-shadow:0 10px 26px rgba(0,0,0,.08)}
+.pc .plogo{width:100%;height:38px;display:grid;place-items:center}
+.pc .plogo img{max-height:38px;max-width:92%;object-fit:contain}
+.pc .pini{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--mus-bg);color:var(--mus-d);font-weight:900;font-size:15px}
+.pc b{font-size:13px;line-height:1.3}.pc small{font-size:11px;color:var(--mute);overflow-wrap:anywhere;line-height:1.2}
+.pc .go{font-size:11px;font-weight:700;color:var(--mus-d)}
+#lgrid{grid-template-columns:repeat(auto-fill,minmax(200px,240px));gap:16px}
+#lgrid .pc{padding:0 0 16px;overflow:hidden;gap:6px}
+#lgrid .pc .plogo{height:auto;aspect-ratio:3/4;width:100%;background:var(--mus-bg)}
+#lgrid .pc .plogo img{max-height:none;max-width:none;width:100%;height:100%;object-fit:cover;object-position:center top}
+#lgrid .pc .pini{width:96px;height:96px;font-size:40px}
+#lgrid .pc b{font-size:18px;margin-top:6px}
+#lgrid .pc small{font-size:13px}
+#lgrid .pc .hst{display:none}
+#lgrid .pc .pedit button{background:var(--mus);color:#1b1a17}
+#lgrid .pc .go{font-size:13px}
+#lgrid .pc .pedit{padding:0 10px}
+.pc .ctl{top:8px;right:8px}
+.pc .pedit{display:none;width:100%;gap:6px}
+body.editing .pc .pedit{display:grid}
+.pedit input{min-height:40px;font:15px "Noto Sans KR",sans-serif;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.pedit button{min-height:40px;border:0;border-radius:8px;background:var(--soft);color:var(--ink);font:700 14px "Noto Sans KR",sans-serif;cursor:pointer}
+.padd{margin-top:24px;border:2px dashed var(--mus);background:var(--mus-bg);border-radius:14px;padding:18px;max-width:560px}
+body.editing .padd{display:grid!important;gap:10px}
+.padd label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.padd input{min-height:44px;font:16px "Noto Sans KR",sans-serif;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.padd .msg,.prow .msg{margin:0;font-size:14px;color:var(--mute)}
+.prow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+/* edit mode */
+.edit-only{display:none!important}
+body.editing .edit-only{display:revert!important}
+body.editing .edit-flex{display:flex!important}
+.editbar{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;gap:8px;align-items:center;background:var(--ink);color:var(--bg);padding:8px;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.25)}
+.editbar button{min-height:44px;padding:0 16px;border-radius:10px;border:0;font:700 15px "Noto Sans KR",sans-serif;cursor:pointer;background:var(--bg);color:var(--ink)}
+.editbar button.save{background:var(--mus);color:#1b1a17}
+.editbar span{font-size:14px;padding:0 6px}
+.upl{margin-top:22px;padding:18px;border:2px dashed var(--mus);border-radius:14px;background:var(--mus-bg);gap:10px;flex-wrap:wrap;align-items:center}
+.upl select,.upl input[type=text]{min-height:44px;font:16px "Noto Sans KR",sans-serif;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.upl input[type=text]{flex:1 1 200px}
+.upl .msg{flex-basis:100%;font-size:14px;color:var(--mute);margin:0}
+.ctl{position:absolute;top:8px;right:8px;display:flex;gap:6px}
+.ctl button,.swap{min-height:40px;padding:0 12px;border-radius:8px;border:0;background:rgba(20,19,16,.82);color:#fff;font:700 14px "Noto Sans KR",sans-serif;cursor:pointer}
+.swap{position:absolute;top:10px;right:10px;z-index:2}
+.capin{width:100%;border:0;border-top:1px solid var(--line);padding:10px 14px;font:15px "Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink)}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.88);display:none;place-items:center;padding:20px}
+.lb.on{display:grid}
+.lb img{max-height:88vh;border-radius:8px}
+.lb button{position:absolute;top:14px;right:14px;min-height:44px;padding:0 16px;border-radius:10px;border:0;font:700 15px "Noto Sans KR",sans-serif;cursor:pointer}
+@media(max-width:860px){.hero,.prog,.contact{grid-template-columns:minmax(0,1fr)}.prog:nth-child(even) .slot{order:0}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){body{font-size:16px}.sns-top{display:none}.nav{gap:0;padding-top:6px}.menu{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:8px}.menu a{flex:none}.phone{height:min(520px,72vh)}.hero-band::after{background:rgba(16,15,12,.6)}.steps{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.vgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.vgrid .item figcaption{font-size:12px;padding:6px 8px}.editbar{left:12px;right:12px;justify-content:space-between}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* youtube link cards */
+.ytc{display:grid;place-items:center;align-content:center;gap:10px;aspect-ratio:16/9;background:linear-gradient(135deg,#1b1a17,#3a1210);color:#fff;text-decoration:none;text-align:center;padding:12px}
+.ytp{width:54px;height:38px;border-radius:11px;background:#e4221b;position:relative;display:block}
+.ytp::after{content:"";position:absolute;left:21px;top:11px;border-left:14px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.ytc b{font-size:15px}
+a.ytc:hover .ytp{filter:brightness(1.15)}
+/* brochure additions */
+.slogan{font-size:clamp(20px,2.6vw,26px);font-weight:700;margin:18px 0 0}
+.areas{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.areas li{display:grid;gap:6px;align-content:start;padding:20px 18px;border:1px solid var(--line);border-top:4px solid var(--ac,var(--mus));border-radius:14px;background:var(--bg)}
+.areas a{text-decoration:none}.areas b{font-size:18px}.areas span{font-size:15px;color:var(--mute)}
+.a-space{--ac:#5b6ee1}.a-farm{--ac:#2f9a52}.a-laser{--ac:#d9a21b}.a-career{--ac:#c8371e}.a-camp{--ac:#8a6408}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+.colbox{border:1px solid var(--line);border-radius:16px;padding:22px 24px;background:var(--bg)}
+.colbox h3{font-size:20px;padding-bottom:12px;border-bottom:3px solid var(--pc,var(--mus));margin-bottom:14px}
+.colbox ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.colbox li{padding-left:20px;position:relative}
+.colbox li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:9px;background:var(--pc,var(--mus))}
+.career{--pc:#c8371e}
+.give{background:#13204a;color:#fff;border-radius:18px;padding:clamp(22px,4vw,40px);display:grid;gap:12px;margin-bottom:clamp(48px,7vw,88px)}
+.give h2{font-size:clamp(22px,3vw,28px)}.give p{margin:0;color:rgba(255,255,255,.84)}
+.info dd .btn{margin-top:10px;min-height:44px;font-size:15px}
+.progpick{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:960px){.areas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.areas,.cols2{grid-template-columns:minmax(0,1fr)}.progpick{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div id="app">
+<header><div class="wrap nav">
+  <a class="logo" href="#top"><img src="/assets/6597088c9c6dbb8b6249a8868010cc57.png" alt="탄성" style="height:34px;width:auto;display:block"></a>
+  <nav class="menu" aria-label="메뉴">
+    <a href="#about" data-nav="about">탄성 소개</a><a href="#laser" data-nav="laser">레이저서바이벌</a><a href="#star" data-nav="star">우주·천문</a><a href="#farm" data-nav="farm">스마트팜</a><a href="#career" data-nav="career">진로·강연</a><a class="cta" href="#contact">문의</a>
+  </nav>
+  <div class="sns-top"><a class="ico sns-youtube" data-link="youtube" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"></rect><path d="M10 9l5 3-5 3z" fill="#fff"></path></svg><span>유튜브</span></a><a class="ico sns-blog" data-link="blog" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="16" rx="4" fill="currentColor"></rect><path d="M8 7v8h3.2c1.6 0 2.6-.8 2.6-2.2 0-1-.6-1.6-1.4-1.8.6-.3 1-.8 1-1.6C13.4 7.7 12.5 7 11 7zm1.8 1.5h1.1c.6 0 .9.3.9.8s-.3.8-.9.8H9.8zm0 3h1.3c.7 0 1 .3 1 .9s-.3.9-1 .9H9.8z" fill="#fff"></path><path d="M10 19l2 2.5 2-2.5z" fill="currentColor"></path></svg><span>블로그</span></a><a class="ico sns-instagram" data-link="instagram" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.2"></rect><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"></circle><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"></circle></svg><span>인스타그램</span></a></div>
+</div></header>
+<main id="top">
+<div class="view" data-view="home">
+<section class="hero-band">
+  <video class="hero-bg" id="heroBg" autoplay="" muted="" playsinline="" preload="auto" aria-hidden="true" tabindex="-1"></video>
+  <div class="wrap hero">
+    <div class="hero-txt">
+      <span class="tag">과학 · 교육 · 체험을 연결하는 미래형 교육 플랫폼</span>
+      <h1>탄성 <b>레이저서바이벌</b><br>우주·천문 · 스마트팜</h1>
+      <p>오늘의 체험이, 내일의 미래가 됩니다. 안전한 적외선 레이저 서바이벌부터 우주항공·천문 교육, 스마트팜, 진로 강연까지. 학교·교회·축제·캠프 어디든 장비를 싣고 찾아갑니다.</p>
+      <div class="btns"><a class="btn fill" href="#apply">체험 신청하기</a><a class="btn ghost" href="#about">탄성 소개 보기</a></div>
+      <ul class="chips"><li><a href="#laser">레이저 서바이벌</a></li><li><a href="#star">우주·천문 교육</a></li><li><a href="#farm">스마트팜 교육</a></li><li><a href="#career">진로·강연</a></li></ul>
+      <div class="sns-hero"><a class="pill sns-youtube" data-link="youtube" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"></rect><path d="M10 9l5 3-5 3z" fill="#fff"></path></svg><span>유튜브</span></a><a class="pill sns-blog" data-link="blog" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="16" rx="4" fill="currentColor"></rect><path d="M8 7v8h3.2c1.6 0 2.6-.8 2.6-2.2 0-1-.6-1.6-1.4-1.8.6-.3 1-.8 1-1.6C13.4 7.7 12.5 7 11 7zm1.8 1.5h1.1c.6 0 .9.3.9.8s-.3.8-.9.8H9.8zm0 3h1.3c.7 0 1 .3 1 .9s-.3.9-1 .9H9.8z" fill="#fff"></path><path d="M10 19l2 2.5 2-2.5z" fill="currentColor"></path></svg><span>블로그</span></a><a class="pill sns-instagram" data-link="instagram" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.2"></rect><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"></circle><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"></circle></svg><span>인스타그램</span></a></div>
+    </div>
+    <div class="phone">
+      <video id="heroV" autoplay="" muted="" playsinline="" preload="auto" aria-label="레이저 서바이벌 현장 영상"></video>
+      <button class="sound" type="button" aria-pressed="false">소리 켜기</button>
+      <div class="dots" id="dots" role="group" aria-label="영상 선택"></div>
+    </div>
+    <div class="hlist edit-only" id="hlist"></div>
+  </div>
+</section>
+<section class="band" id="progs"><div class="wrap">
+  <span class="tag">프로그램</span>
+  <h2>보고 싶은 프로그램을 눌러보세요</h2>
+  <p class="lead">프로그램마다 소개, 진행 방식, 현장 사진과 영상을 따로 볼 수 있어요. 탄성 전체 이야기는 <a href="#about">탄성 소개</a>에서 한눈에 볼 수 있어요.</p>
+  <div class="pcards">
+    <a class="pcard pc-laser" href="#laser">
+      <span class="pimg"><img data-slot="laser" alt="레이저 서바이벌"></span>
+      <span class="pbody"><span class="tag">01</span><b>레이저 서바이벌</b><span>안전한 적외선 레이저와 진동 조끼로 즐기는 팀 전략 서바이벌, 집중력과 협동심까지</span><em>자세히 보기 →</em></span>
+    </a>
+    <a class="pcard pc-star" href="#star">
+      <span class="pimg"><img data-slot="star" alt="천체 교육"></span>
+      <span class="pbody"><span class="tag">02</span><b>우주항공 · 천문 교육</b><span>망원경 관측과 로켓·위성 원리, 우주모형 만들기까지 과학 실습</span><em>자세히 보기 →</em></span>
+    </a>
+    <a class="pcard pc-farm" href="#farm">
+      <span class="pimg"><img data-slot="farm" alt="스마트팜 교육"></span>
+      <span class="pbody"><span class="tag">03</span><b>스마트팜 교육</b><span>IoT 스마트팜 체험과 생장 데이터 측정, 수확 작물 요리 체험</span><em>자세히 보기 →</em></span>
+    </a>
+    <a class="pcard pc-career" href="#career">
+      <span class="pimg"><img data-slot="career" alt="진로·강연"></span>
+      <span class="pbody"><span class="tag">04</span><b>진로 · 강연</b><span>직업인 멘토와의 만남과 진로 탐색, 미래역량을 키우는 강연</span><em>자세히 보기 →</em></span>
+    </a>
+  </div>
+</div></section>
+<section class="band soft" id="platform"><div class="wrap">
+  <span class="tag">탄성 소개</span>
+  <h2>과학과 교육을 연결하는 플랫폼</h2>
+  <p class="lead">탄성은 취약계층 청소년의 교육과 자립을 지원하기 위해 레이저 서바이벌, 우주항공 교육, 스마트팜 교육, 진로교육을 운영하는 미래형 교육 플랫폼입니다.</p>
+  <p class="slogan">오늘의 체험이, 내일의 미래가 됩니다</p>
+  <ul class="areas">
+    <li class="a-space"><a href="#star"><b>우주항공 · 천문</b></a><span>천문 관측과 우주·과학 원리 학습, 로켓·위성 모형 제작과 발사 실습, 큐브샛·우주 생명과학 등 창의융합 교육</span></li>
+    <li class="a-farm"><a href="#farm"><b>스마트팜 · 미래 농업</b></a><span>스마트팜 시스템과 IoT 기술 체험, 식물 재배 실습과 생장 데이터 분석, 지속가능한 미래 농업과 환경 교육</span></li>
+    <li class="a-laser"><a href="#laser"><b>레이저 서바이벌</b></a><span>안전한 레이저 장비로 하는 팀 전략 놀이. 사격과 연계한 집중력·판단력·협동심 향상, 신체 활동과 두뇌 전략을 함께</span></li>
+    <li class="a-career"><a href="#career"><b>진로교육 · 강연</b></a><span>다양한 직업인 멘토와의 만남, 진로 탐색과 자기주도 학습 역량 강화, 리더십·협업 같은 미래역량 강연</span></li>
+    <li class="a-camp"><a href="#career"><b>행사 · 캠프</b></a><span>학교·교회·기관의 행사와 캠프에 탄성 프로그램을 찾아가 운영합니다</span></li>
+  </ul>
+</div></section>
+<section class="band career" id="career-intro"><div class="wrap">
+  <span class="tag">04 · 진로교육 &amp; 강연</span>
+  <h2>진로교육 · 강연 · 멘토링</h2>
+  <p class="lead">다양한 직업인 멘토와의 만남으로 진로를 탐색하고, 리더십과 협업 같은 미래역량을 키우는 강연을 진행합니다.</p>
+  <div class="cols2">
+    <div class="colbox"><h3>이런 걸 합니다</h3><ul><li>다양한 직업인 멘토와의 만남</li><li>진로 탐색과 자기주도 학습 역량 강화</li><li>리더십·협업·미래역량을 키우는 강연</li></ul></div>
+    <div class="colbox"><h3>행사 · 캠프</h3><ul><li>학교 체험활동·체육대회</li><li>교회 수련회·행사</li><li>청소년 기관·지역 축제</li><li>캠프와 기업 행사</li></ul></div>
+  </div>
+  <div class="btns" style="margin-top:28px;align-items:center"><a class="btn fill" href="#career">진로·강연 자세히 보기</a><a class="btn pick" href="#apply" data-pick="career">진로·강연 신청하기</a><a class="btn" href="tel:01082570857">강연문의 010-8257-0857</a></div>
+</div></section>
+</div>
+
+<div class="view pv pv-laser has-bg" data-view="laser" hidden="">
+<div class="pv-bg" aria-hidden="true"><img data-slot="laserBg" alt=""></div>
+<button class="swap edit-only bg-swap" data-swap="laserBg">배경 사진 바꾸기</button>
+<section class="pv-hero"><div class="wrap pv-grid">
+  <div>
+    <a class="back" href="#top">← 처음 화면</a>
+    <span class="tag">탄성 레이저 서바이벌</span>
+    <h1>땀 흘리며 함께 움직이는<br><b>팀 서바이벌</b></h1>
+    <p class="pv-lead">적외선 레이저라 맞아도 아프지 않고, 총과 조끼에 진동이 와서 진짜 전투처럼 생생합니다. 공간만 있으면 어디든 장비를 싣고 찾아갑니다.</p>
+    <div class="btns"><a class="btn fill pick" href="#apply" data-pick="laser">레이저서바이벌 신청하기</a><a class="btn ghost" href="#laser-media">사진·영상 보기</a></div>
+  </div>
+  <div class="slot pv-slot"><img data-slot="laser" alt="레이저 서바이벌 대표 사진"><button class="swap edit-only" data-swap="laser">사진 바꾸기</button></div>
+</div></section>
+<section class="band"><div class="wrap">
+  <span class="tag">프로그램 소개</span>
+  <h2>이런 점이 좋아요</h2>
+  <ul class="feats"><li><b>안전한 적외선 방식</b><span>BB탄·페인트볼 없이 적외선으로 판정해서 아프지도, 멍이 들지도 않아요.</span></li><li><b>진동으로 오는 타격감</b><span>총과 조끼 양쪽에 진동이 와서 맞는 순간을 몸으로 느낍니다.</span></li><li><b>어디든 출장</b><span>체육관, 운동장, 강당, 캠핑장까지. 엄폐물까지 가져가 경기장을 만들어요.</span></li><li><b>협동심과 체력</b><span>역할을 나누고 작전을 짜며 뛰다 보면 팀워크와 체력이 함께 자랍니다.</span></li></ul>
+  <p class="who"><b>이런 곳에 좋아요</b> 학교 체육대회·체험활동, 수련관·청소년시설, 교회 행사·수련회, 지역 축제, 기업 행사·워크숍</p>
+  <h3 class="th-h">전략과 팀워크가 승리를 만든다</h3>
+  <div class="cols2">
+    <div class="colbox"><h3>이런 힘이 자라요</h3><ul><li>사격과 연계한 집중력 향상</li><li>전략적 사고와 문제해결 능력</li><li>협동심과 리더십</li><li>체력보다 판단력이 중요한 게임</li></ul></div>
+    <div class="colbox"><h3>게임 예시</h3><ul><li>팀 스나이퍼전</li><li>팀 데스매치</li><li>점령전</li></ul><p class="who" style="margin-top:16px"><b>운영 가능</b> 학교 · 수련관 · 청소년시설 · 축제 · 기업행사</p></div>
+  </div>
+</div></section>
+<section class="band themes"><div class="wrap">
+  <span class="tag">테마</span>
+  <h2>이런 테마로 즐길 수 있어요</h2>
+  <p class="lead">인원과 공간, 행사 성격에 맞춰 테마를 골라 진행합니다. 여러 테마를 섞어서 진행할 수도 있어요.</p>
+  <h3 class="th-h">게임 테마</h3>
+  <ul class="thg"><li><span class="thn">01</span><b>팀 대항전</b><span>두 팀으로 나눠 상대 팀을 모두 아웃시키면 승리하는 기본 경기예요.</span><em>처음 해보는 단체</em></li><li><span class="thn">02</span><b>개인전 서바이벌</b><span>모두가 적! 끝까지 살아남는 한 사람이 승리해요. 상품을 걸면 더 뜨거워져요.</span><em>워크숍·행사 이벤트</em></li><li><span class="thn">03</span><b>깃발 뺏기</b><span>상대 진영의 깃발을 먼저 가져오는 팀이 승리. 공격과 수비 역할 분담이 핵심이에요.</span><em>작전 짜기 좋아하는 팀</em></li><li><span class="thn">04</span><b>거점 점령</b><span>정해진 거점을 더 오래 지키는 팀이 승리해요. 엄폐물 활용이 승부를 가릅니다.</span><em>넓은 운동장·체육관</em></li><li><span class="thn">05</span><b>VIP 호위</b><span>팀 대표 한 명을 끝까지 지켜내는 미션. 선생님이나 목사님이 VIP가 되면 더 재밌어요.</span><em>학교·교회 행사</em></li><li><span class="thn">06</span><b>좀비 모드</b><span>맞으면 좀비 팀으로 넘어가는 역전 게임. 마지막 생존자가 누가 될지 끝까지 몰라요.</span><em>수련회·할로윈 행사</em></li></ul>
+  <h3 class="th-h">행사 테마</h3>
+  <ul class="the"><li><b>학교 대항전 · 체육대회</b><span>학년별·반별 대항전으로 체육대회 정식 종목처럼 운영해요.</span></li><li><b>수련회 · MT 미션</b><span>수련회와 MT 일정에 맞춰 팀 미션형 서바이벌로 진행해요.</span></li><li><b>가족 서바이벌</b><span>엄마·아빠·아이가 한 팀이 되어 함께 뛰는 가족 캠프 테마예요.</span></li><li><b>농촌 서바이벌</b><span>농촌 체험과 레이저 서바이벌을 함께 즐기는 야외 테마예요.</span></li><li><b>호국 · 보훈 테마</b><span>청소년 문화제와 연계한 역사 테마 서바이벌로 진행했어요.</span></li><li><b>할로윈 서바이벌</b><span>할로윈 분장과 좀비 모드를 더한 시즌 테마예요.</span></li><li><b>기업 팀빌딩</b><span>부서별 팀전으로 협동과 소통을 끌어내는 워크숍 프로그램이에요.</span></li></ul>
+</div></section>
+<section class="band soft"><div class="wrap">
+  <span class="tag">진행 방식</span>
+  <h2>이렇게 진행돼요</h2>
+  <ol class="steps s5"><li><b>문의·일정 협의</b><span>날짜, 장소, 인원, 연령을 알려주시면 경기 방식을 맞춰 드려요.</span></li><li><b>출장·경기장 세팅</b><span>장비와 엄폐물을 싣고 가서 공간에 맞게 경기장을 만듭니다.</span></li><li><b>안전 교육·장비 착용</b><span>규칙과 안전 수칙을 설명하고 레이저 건과 조끼를 착용해요.</span></li><li><b>팀전·개인전 경기</b><span>인원과 시간에 맞춰 팀전, 개인전, 대항전으로 진행합니다.</span></li><li><b>마무리·정리</b><span>경기 후 장비 회수와 정리까지 저희가 맡습니다.</span></li></ol>
+  <h3 style="margin-top:56px">함께한 현장</h3>
+  <div class="places"><span>포항 진경산수 청소년 문화제</span><span>영동군 청소년 어울림마당</span><span>삼성중학교 체육대회</span><span>함안 강주학교캠프</span><span>경남경영자총협회 워크숍</span><span>기장 그린팜체험농원</span><span>부산동부삼일교회 놀러와 페스티벌</span></div>
+</div></section>
+<section class="band" id="laser-media"><div class="wrap">
+  <span class="tag">사진</span>
+  <h2>레이저서바이벌 현장 사진</h2>
+  <div class="upl edit-only edit-flex" data-kind="image" data-cat="laser">
+    <b>사진 올리기</b>
+    <input type="text" placeholder="사진 설명 (선택)" aria-label="사진 설명">
+    <button class="btn fill" type="button">사진 선택</button>
+    <p class="msg">여러 장을 한 번에 고를 수 있어요. 한 장당 20MB까지.</p>
+  </div>
+  <div class="grid" data-gal="laser" data-type="image"></div>
+  <span class="tag" style="margin-top:64px">영상</span>
+  <h2>레이저서바이벌 현장 영상</h2>
+  <div class="upl edit-only edit-flex" data-kind="video" data-cat="laser">
+    <b>영상 올리기</b>
+    <input type="text" placeholder="영상 제목 (선택)" aria-label="영상 제목">
+    <button class="btn fill" type="button">영상 선택</button>
+    <p class="msg">MP4 영상, 한 개당 20MB까지 올릴 수 있어요.</p>
+  </div>
+  <div class="grid vgrid" data-gal="laser" data-type="video"></div>
+</div></section>
+<section class="band soft"><div class="wrap pv-cta">
+  <div><h2>레이저 서바이벌 문의</h2><p class="lead">전화나 문자로 편하게 물어보세요.</p><a class="tel" href="tel:01055430682">010-5543-0682</a></div>
+  <div class="btns"><a class="btn fill pick" href="#apply" data-pick="laser">신청서 작성하기</a><a class="btn" href="#star">천체 보기</a><a class="btn" href="#farm">스마트팜 보기</a></div>
+</div></section>
+</div>
+<div class="view pv pv-star" data-view="star" hidden="">
+<section class="pv-hero"><div class="wrap pv-grid">
+  <div>
+    <a class="back" href="#top">← 처음 화면</a>
+    <span class="tag">탄성 우주항공 · 천문 교육</span>
+    <h1>우주를 탐험하고,<br><b>미래를 꿈꾸는</b> 과학 교육</h1>
+    <p class="pv-lead">망원경으로 달과 별을 직접 보고, 로켓과 인공위성의 원리를 배웁니다. 천체 교육은 천문학부산지부 소속 노태곤 교육 대표가 키트 수업부터 망원경 관측까지 눈높이에 맞춰 진행합니다.</p>
+    <div class="btns"><a class="btn fill pick" href="#apply" data-pick="star">우주·천문 신청하기</a><a class="btn ghost" href="#star-media">사진·영상 보기</a></div>
+  </div>
+  <div class="slot pv-slot"><img data-slot="star" alt="천체 교육 대표 사진"><button class="swap edit-only" data-swap="star">사진 바꾸기</button></div>
+</div></section>
+<section class="band"><div class="wrap">
+  <span class="tag">프로그램 소개</span>
+  <h2>이런 점이 좋아요</h2>
+  <ul class="feats"><li><b>전문 강사 진행</b><span>천문학부산지부 소속 노태곤 교육 대표가 직접 수업합니다.</span></li><li><b>천체 키트 수업</b><span>키트를 직접 만지며 천체의 원리를 쉽게 배워요.</span></li><li><b>망원경 관측</b><span>최첨단 망원경으로 달을 직접 눈으로 봅니다.</span></li><li><b>누구나 함께</b><span>학생부터 가족, 일반인까지 눈높이에 맞춰 설명합니다.</span></li></ul>
+  <p class="who"><b>이런 곳에 좋아요</b> 학교 과학 수업·창의융합 교육, 지역 별축제·문화행사, 캠프, 가족 단위 체험</p>
+  <div class="cols2">
+    <div class="colbox"><h3>우주항공 교육</h3><ul><li>항공우주 과학 원리 이해</li><li>인공위성 원리 이해</li><li>로켓 구조와 발사 원리</li><li>우주통신과 미래기술</li></ul></div>
+    <div class="colbox"><h3>천문우주 교육</h3><ul><li>태양 관측 체험</li><li>야간 천체 관측 체험</li><li>별자리와 우주 이야기</li><li>천체 관련 만들기</li></ul></div>
+  </div>
+  <h3 class="th-h">체험 프로그램</h3>
+  <div class="places"><span>천체 관측 체험</span><span>우주모형 만들기</span><span>별자리 관측</span><span>로켓 발사 원리</span><span>로켓·위성 모형 제작과 발사 실습</span><span>큐브샛 · 우주 생명과학</span></div>
+</div></section>
+<section class="band soft"><div class="wrap">
+  <span class="tag">진행 방식</span>
+  <h2>이렇게 진행돼요</h2>
+  <ol class="steps s5"><li><b>문의·일정 협의</b><span>관측은 날씨와 달의 위치에 따라 달라서 날짜를 함께 정해요.</span></li><li><b>천체 강의</b><span>천체 기초와 오늘 볼 하늘을 쉽게 설명합니다.</span></li><li><b>별자리 확인</b><span>별자리 앱으로 하늘 속 별자리를 미리 찾아봐요.</span></li><li><b>관측 안전 수칙</b><span>망원경 사용법과 관람 안전 수칙을 안내합니다.</span></li><li><b>망원경 관측</b><span>차례대로 망원경을 보며 달과 별을 직접 관측합니다.</span></li></ol>
+  <h3 style="margin-top:56px">함께한 현장</h3>
+  <div class="places"><span>김해 세계유산축전 「별 보러 가야로」</span><span>함안 말이산 별축제</span></div>
+</div></section>
+<section class="band" id="star-media"><div class="wrap">
+  <span class="tag">사진</span>
+  <h2>천체 현장 사진</h2>
+  <div class="upl edit-only edit-flex" data-kind="image" data-cat="star">
+    <b>사진 올리기</b>
+    <input type="text" placeholder="사진 설명 (선택)" aria-label="사진 설명">
+    <button class="btn fill" type="button">사진 선택</button>
+    <p class="msg">여러 장을 한 번에 고를 수 있어요. 한 장당 20MB까지.</p>
+  </div>
+  <div class="grid" data-gal="star" data-type="image"></div>
+  <span class="tag" style="margin-top:64px">영상</span>
+  <h2>천체 현장 영상</h2>
+  <div class="upl edit-only edit-flex" data-kind="video" data-cat="star">
+    <b>영상 올리기</b>
+    <input type="text" placeholder="영상 제목 (선택)" aria-label="영상 제목">
+    <button class="btn fill" type="button">영상 선택</button>
+    <p class="msg">MP4 영상, 한 개당 20MB까지 올릴 수 있어요.</p>
+  </div>
+  <div class="grid vgrid" data-gal="star" data-type="video"></div>
+</div></section>
+<section class="band soft"><div class="wrap pv-cta">
+  <div><h2>우주·천문 교육 문의</h2><p class="lead">전화나 문자로 편하게 물어보세요.</p><a class="tel" href="tel:01065550302">010-6555-0302</a></div>
+  <div class="btns"><a class="btn fill pick" href="#apply" data-pick="star">신청서 작성하기</a><a class="btn" href="#laser">레이저서바이벌 보기</a><a class="btn" href="#farm">스마트팜 보기</a></div>
+</div></section>
+</div>
+<div class="view pv pv-farm" data-view="farm" hidden="">
+<section class="pv-hero"><div class="wrap pv-grid">
+  <div>
+    <a class="back" href="#top">← 처음 화면</a>
+    <span class="tag">탄성 스마트팜 교육</span>
+    <h1>미래 농업을<br><b>손으로 직접</b> 길러봅니다</h1>
+    <p class="pv-lead">기술과 자연이 함께하는 지속가능한 미래 농업. 스마트팜의 원리부터 가정에서 쓰는 방법까지. 전문 스마트팜 기계로 직접 체험하고, 기른 채소로 요리도 해봅니다.</p>
+    <div class="btns"><a class="btn fill pick" href="#apply" data-pick="farm">스마트팜 신청하기</a><a class="btn ghost" href="#farm-media">사진·영상 보기</a></div>
+  </div>
+  <div class="slot pv-slot"><img data-slot="farm" alt="스마트팜 교육 대표 사진"><button class="swap edit-only" data-swap="farm">사진 바꾸기</button></div>
+</div></section>
+<section class="band"><div class="wrap">
+  <span class="tag">프로그램 소개</span>
+  <h2>이런 점이 좋아요</h2>
+  <ul class="feats"><li><b>스마트팜 원리</b><span>빛, 물, 양분을 기계가 어떻게 관리하는지 쉽게 배워요.</span></li><li><b>전문 기계 체험</b><span>올치 그로우(ALLCHEE GROW) 스마트팜 기계로 직접 체험합니다.</span></li><li><b>가정에서 활용</b><span>집에서 스마트팜을 어떻게 쓰고 가꾸는지 알려드려요.</span></li><li><b>요리 체험</b><span>직접 기른 채소로 음식을 만들어보는 체험도 가능합니다.</span></li></ul>
+  <p class="who"><b>이런 곳에 좋아요</b> 초·중·고 환경교육, 방과후 아카데미, 스마트팜 기계를 들인 기관의 사전교육</p>
+  <div class="cols2">
+    <div class="colbox"><h3>교육 포인트</h3><ul><li>스마트팜 원리와 미래 농업 이해</li><li>식물 생장 관찰과 데이터 측정</li><li>환경 보호와 지속가능 농업 교육</li><li>수확 작물을 활용한 요리 체험</li></ul></div>
+    <div class="colbox"><h3>이런 걸 합니다</h3><ul><li>스마트팜 시스템과 IoT 기술 체험</li><li>식물 생장 관찰</li><li>생장 데이터 측정 체험</li><li>스마트팜 환경 체험</li><li>수확 작물 활용 요리</li></ul></div>
+  </div>
+</div></section>
+<section class="band soft"><div class="wrap">
+  <span class="tag">진행 방식</span>
+  <h2>이렇게 진행돼요</h2>
+  <ol class="steps s5"><li><b>문의·일정 협의</b><span>대상과 인원, 원하는 체험을 알려주세요.</span></li><li><b>스마트팜 원리 교육</b><span>환경과 미래 농업, 스마트팜이 작동하는 원리를 배워요.</span></li><li><b>기계 체험</b><span>전문 스마트팜 기계를 직접 만지고 운영해 봅니다.</span></li><li><b>가정 적용법</b><span>집과 교실에서 스마트팜을 쓰는 방법을 안내해요.</span></li><li><b>요리 체험 (선택)</b><span>기른 채소로 간단한 음식을 만들어봅니다.</span></li></ol>
+  <h3 style="margin-top:56px">함께한 현장</h3>
+  <div class="places"><span>진해청소년 방과후아카데미</span></div>
+</div></section>
+<section class="band" id="farm-media"><div class="wrap">
+  <span class="tag">사진</span>
+  <h2>스마트팜 현장 사진</h2>
+  <div class="upl edit-only edit-flex" data-kind="image" data-cat="farm">
+    <b>사진 올리기</b>
+    <input type="text" placeholder="사진 설명 (선택)" aria-label="사진 설명">
+    <button class="btn fill" type="button">사진 선택</button>
+    <p class="msg">여러 장을 한 번에 고를 수 있어요. 한 장당 20MB까지.</p>
+  </div>
+  <div class="grid" data-gal="farm" data-type="image"></div>
+  <span class="tag" style="margin-top:64px">영상</span>
+  <h2>스마트팜 현장 영상</h2>
+  <div class="upl edit-only edit-flex" data-kind="video" data-cat="farm">
+    <b>영상 올리기</b>
+    <input type="text" placeholder="영상 제목 (선택)" aria-label="영상 제목">
+    <button class="btn fill" type="button">영상 선택</button>
+    <p class="msg">MP4 영상, 한 개당 20MB까지 올릴 수 있어요.</p>
+  </div>
+  <div class="grid vgrid" data-gal="farm" data-type="video"></div>
+</div></section>
+<section class="band soft"><div class="wrap pv-cta">
+  <div><h2>스마트팜 교육 문의</h2><p class="lead">전화나 문자로 편하게 물어보세요.</p><a class="tel" href="tel:01065550302">010-6555-0302</a></div>
+  <div class="btns"><a class="btn fill pick" href="#apply" data-pick="farm">신청서 작성하기</a><a class="btn" href="#laser">레이저서바이벌 보기</a><a class="btn" href="#star">천체 보기</a></div>
+</div></section>
+</div>
+<div class="view pv pv-career" data-view="career" hidden="">
+<section class="pv-hero"><div class="wrap pv-grid">
+  <div>
+    <a class="back" href="#top">← 처음 화면</a>
+    <span class="tag">탄성 진로교육 · 강연</span>
+    <h1>직업인을 만나고,<br><b>내 길을 찾는</b> 진로 강연</h1>
+    <p class="pv-lead">다양한 직업인 멘토와의 만남으로 진로를 탐색하고, 리더십과 협업 같은 미래역량을 키우는 강연을 진행합니다. 학교·교회·기관에 찾아가 운영합니다.</p>
+    <div class="btns"><a class="btn fill pick" href="#apply" data-pick="career">진로·강연 신청하기</a><a class="btn ghost" href="#career-media">사진·영상 보기</a></div>
+  </div>
+  <div class="slot pv-slot"><img data-slot="career" alt="진로·강연 대표 사진"><button class="swap edit-only" data-swap="career">사진 바꾸기</button></div>
+</div></section>
+<section class="band"><div class="wrap">
+  <span class="tag">프로그램 소개</span>
+  <h2>이런 점이 좋아요</h2>
+  <ul class="feats"><li><b>직업인 멘토 만남</b><span>다양한 직업을 가진 멘토를 직접 만나 이야기를 듣습니다.</span></li><li><b>진로 탐색</b><span>나에게 맞는 길이 무엇인지 함께 찾아보는 시간을 가져요.</span></li><li><b>자기주도 학습</b><span>스스로 배우고 계획하는 힘을 키우는 방법을 나눕니다.</span></li><li><b>미래역량 강연</b><span>리더십과 협업 같은 미래역량을 키우는 강연을 진행해요.</span></li></ul>
+  <p class="who"><b>이런 곳에 좋아요</b> 학교 진로 활동, 청소년 기관, 교회 청소년부, 캠프와 기업 행사</p>
+  <h3 class="th-h">강사 소개</h3>
+  <p class="lead">탄성과 함께하는 직업 강연 강사입니다. 카드를 누르면 강사 홈페이지로 이동합니다.</p>
+  <div class="pgrid" id="lgrid"></div>
+  <div class="padd edit-only">
+    <b>강사 추가</b>
+    <label>이름<input type="text" id="lName" maxlength="40" placeholder="예: 홍길동 강사"></label>
+    <label>분야·직함 (선택)<input type="text" id="lRole" maxlength="40" placeholder="예: 말투 강연가"></label>
+    <label>홈페이지·SNS 주소 (선택)<input type="url" id="lUrl" placeholder="https://..."></label>
+    <div class="prow"><button type="button" class="btn" id="lLogo">사진 고르기 (선택)</button><span id="lLogoMsg" class="msg"></span></div>
+    <button type="button" class="btn fill" id="lAdd">목록에 추가</button>
+    <p class="msg">추가한 뒤 오른쪽 아래 [저장]을 눌러야 홈페이지에 반영돼요.</p>
+  </div>
+  <div class="cols2">
+    <div class="colbox"><h3>이런 걸 합니다</h3><ul><li>다양한 직업인 멘토와의 만남</li><li>진로 탐색과 자기주도 학습 역량 강화</li><li>리더십·협업·미래역량을 키우는 강연</li></ul></div>
+    <div class="colbox"><h3>행사 · 캠프</h3><ul><li>학교 체험활동·체육대회</li><li>교회 수련회·행사</li><li>청소년 기관·지역 축제</li><li>캠프와 기업 행사</li></ul></div>
+  </div>
+</div></section>
+<section class="band soft"><div class="wrap">
+  <span class="tag">진행 방식</span>
+  <h2>이렇게 진행돼요</h2>
+  <ol class="steps" style="grid-template-columns:repeat(3,minmax(0,1fr))"><li><b>문의·일정 협의</b><span>대상과 인원, 원하는 주제를 알려주세요.</span></li><li><b>프로그램 맞춤 구성</b><span>연령과 상황에 맞춰 강연과 멘토링을 구성합니다.</span></li><li><b>강연·멘토링 진행</b><span>현장으로 찾아가 강연과 멘토와의 만남을 진행해요.</span></li></ol>
+</div></section>
+<section class="band" id="career-media"><div class="wrap">
+  <span class="tag">사진</span>
+  <h2>진로·강연 현장 사진</h2>
+  <div class="upl edit-only edit-flex" data-kind="image" data-cat="career">
+    <b>사진 올리기</b>
+    <input type="text" placeholder="사진 설명 (선택)" aria-label="사진 설명">
+    <button class="btn fill" type="button">사진 선택</button>
+    <p class="msg">여러 장을 한 번에 고를 수 있어요. 한 장당 20MB까지.</p>
+  </div>
+  <div class="grid" data-gal="career" data-type="image"></div>
+  <span class="tag" style="margin-top:64px">영상</span>
+  <h2>진로·강연 현장 영상</h2>
+  <div class="upl edit-only edit-flex" data-kind="video" data-cat="career">
+    <b>영상 올리기</b>
+    <input type="text" placeholder="영상 제목 (선택)" aria-label="영상 제목">
+    <button class="btn fill" type="button">영상 선택</button>
+    <p class="msg">MP4 영상, 한 개당 20MB까지 올릴 수 있어요.</p>
+  </div>
+  <div class="grid vgrid" data-gal="career" data-type="video"></div>
+</div></section>
+<section class="band soft"><div class="wrap pv-cta">
+  <div><h2>진로·강연 문의</h2><p class="lead">전화나 문자로 편하게 물어보세요.</p><a class="tel" href="tel:01082570857">010-8257-0857</a></div>
+  <div class="btns"><a class="btn fill pick" href="#apply" data-pick="career">신청서 작성하기</a><a class="btn" href="#laser">레이저서바이벌 보기</a><a class="btn" href="#star">천체 보기</a></div>
+</div></section>
+</div>
+<div class="view ab" data-view="about" hidden="">
+<section class="gr"><div class="wrap">
+  <div class="gr-logo"><img src="/assets/3bc6a3f2a1f03c52d99370e6a2cba340.png" alt="탄성 TANSUNG EDU 로고" style="width:min(260px,60vw);height:auto;display:block;margin-bottom:28px"><svg style="display:none" class="ab-logo" viewBox="0 0 520 220" role="img" aria-label="탄성 TANSUNG 로고">
+  <g transform="translate(110 110)">
+    <circle r="78" fill="none" stroke="#d9a21b" stroke-width="10"></circle>
+    <circle r="46" fill="none" stroke="#d9a21b" stroke-width="4" opacity=".55"></circle>
+    <g stroke="#d9a21b" stroke-width="10" stroke-linecap="round">
+      <line x1="0" y1="-100" x2="0" y2="-60"></line><line x1="0" y1="60" x2="0" y2="100"></line>
+      <line x1="-100" y1="0" x2="-60" y2="0"></line><line x1="60" y1="0" x2="100" y2="0"></line>
+    </g>
+    <circle r="13" fill="#e4322b"></circle>
+    <path d="M52 -66 l5 14 14 5 -14 5 -5 14 -5 -14 -14 -5 14 -5z" fill="#fff"></path>
+    <path d="M-40 64 c-2-18 10-30 28-30 2 18-10 30-28 30z" fill="#3fb468"></path>
+  </g>
+  <text x="232" y="128" fill="currentColor" font-family="Noto Sans KR, sans-serif" font-weight="900" font-size="96" letter-spacing="-2">탄성</text>
+  <text x="236" y="172" fill="#d9a21b" font-family="Noto Sans KR, sans-serif" font-weight="700" font-size="27" letter-spacing="9">TANSUNG</text>
+</svg></div>
+  <h1 class="gr-h">찾아가는 체험교육 <b>탄성</b><br>방문을 진심으로 환영합니다.</h1>
+</div>
+<div class="gr-banner"><img data-slot="laser" alt="레이저 서바이벌 현장"><img data-slot="star" alt="천체 관측"><img data-slot="farm" alt="스마트팜 교육"><img data-slot="career" alt="진로·강연"></div>
+<div class="wrap gr-body">
+  <h2>인사말</h2>
+  <p>안녕하세요, 교육콘텐츠를 개발하고 체험교육을 운영하는 탄성입니다.</p>
+  <p>탄성은 배움이 교실 안에만 머물지 않기를 바랍니다.<br>직접 움직이고, 올려다보고, 길러보는 경험이 아이들과 청소년, 그리고 어른들의 마음에 오래 남는다고 믿습니다.</p>
+  <p>적외선 레이저로 안전하게 즐기는 <b>레이저 서바이벌</b>로 함께 뛰며 협동심과 체력을 기르고,<br>망원경으로 달과 별을 만나고 로켓과 위성의 원리를 배우는 <b>우주항공·천문 교육</b>으로 넓은 우주를 꿈꾸고,<br>미래 농업을 손으로 배우는 <b>스마트팜 교육</b>으로 자연과 환경을 생각하고,<br>직업인 멘토와의 만남과 강연으로 <b>진로</b>를 함께 찾아갑니다.</p>
+  <p>학교와 교회, 지역 축제와 캠프, 기관과 기업까지.<br>필요한 장비를 싣고 어디든 찾아가, 그 자리를 즐거운 배움의 현장으로 만들겠습니다.</p>
+  <p>안전을 가장 먼저 챙기고, 혼자가 아닌 함께하는 기쁨을 전하는 탄성이 되겠습니다.<br>많은 관심과 이용 부탁드립니다.</p>
+  <p class="gr-sign">탄성 일동</p>
+</div>
+<div class="wrap"><div class="give">
+  <h2>수익의 일부는 청소년 지원을 위해 사용됩니다</h2>
+  <p>탄성은 영리 사업을 통해 얻은 수익을 비영리 단체 이음사회적협동조합을 통해 취약계층 청소년의 교육과 자립 지원에 사용합니다.</p>
+  <p>탄성은 청소년의 가능성을 믿고, 미래를 함께 준비하는 교육 파트너입니다.</p>
+</div></div>
+</section>
+</div>
+<section class="band partners" id="partners" style="border-top:1px solid var(--line)"><div class="wrap">
+  <span class="tag">협력업체</span>
+  <h2>함께하는 곳</h2>
+  <p class="lead">탄성과 함께 교육과 체험을 만들어 가는 협력업체입니다. 함께하고 싶은 곳은 언제든 연락 주세요.</p>
+  <div class="pgrid" id="pgrid"></div>
+  <div class="padd edit-only">
+    <b>협력업체 추가</b>
+    <label>이름<input type="text" id="pName" maxlength="40" placeholder="예: 올치 그로우"></label>
+    <label>홈페이지·SNS 주소 (선택)<input type="url" id="pUrl" placeholder="https://..."></label>
+    <div class="prow"><button type="button" class="btn" id="pLogo">로고 고르기 (선택)</button><span id="pLogoMsg" class="msg"></span></div>
+    <button type="button" class="btn fill" id="pAdd">목록에 추가</button>
+    <p class="msg">추가한 뒤 오른쪽 아래 [저장]을 눌러야 홈페이지에 반영돼요. 주소는 https:// 로 시작해야 해요.</p>
+  </div>
+</div></section>
+<section class="band" id="apply"><div class="wrap apply">
+  <div>
+    <span class="tag">체험 신청</span>
+    <h2>신청서를 남겨주세요</h2>
+    <p class="lead">아는 만큼만 적어주셔도 괜찮아요. 작성 후 [신청 보내기]를 누르면 담당자에게 바로 문자로 보낼 수 있습니다.</p>
+    <a class="btn ext" id="extForm" href="#" target="_blank" rel="noopener" hidden="">온라인 신청서로 신청하기</a>
+    <div class="linked edit-only" style="margin-top:20px">
+      <b>온라인 신청서 연결 (선택)</b>
+      <label>네이버 폼·구글 폼 주소<input type="url" data-lin="form" placeholder="https://naver.me/... 또는 https://forms.gle/..."></label>
+      <p class="msg">주소를 넣으면 신청서 위에 [온라인 신청서로 신청하기] 버튼이 생겨요.</p>
+    </div>
+  </div>
+  <form id="af" novalidate="">
+    <fieldset class="progpick"><legend>신청 프로그램 <em>*</em></legend>
+      <label><input type="checkbox" name="prog" value="레이저 서바이벌" data-k="laser"><span>레이저 서바이벌</span></label>
+      <label><input type="checkbox" name="prog" value="우주·천문 교육" data-k="star"><span>우주·천문 교육</span></label>
+      <label><input type="checkbox" name="prog" value="스마트팜 교육" data-k="farm"><span>스마트팜 교육</span></label>
+      <label><input type="checkbox" name="prog" value="진로·강연" data-k="career"><span>진로·강연</span></label>
+    </fieldset>
+    <div class="row2">
+      <label>단체·기관명<input name="org" autocomplete="organization" placeholder="예: ○○중학교, ○○교회"></label>
+      <label><span>담당자 이름 <em>*</em></span><input name="name" autocomplete="name" required=""></label>
+    </div>
+    <div class="row2">
+      <label><span>연락처 <em>*</em></span><input name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required=""></label>
+      <label>희망 날짜<input name="date" type="date"></label>
+    </div>
+    <div class="row2">
+      <label>진행 장소 (지역)<input name="place" placeholder="예: 부산 강서구 ○○체육관"></label>
+      <label>예상 인원<input name="count" inputmode="numeric" placeholder="예: 60명"></label>
+    </div>
+    <div class="row2">
+      <label>참여 대상<select name="who"><option value="">선택</option><option>유아·초등 저학년</option><option>초등 고학년</option><option>중학생</option><option>고등학생</option><option>성인·직장인</option><option>가족 단위</option><option>여러 연령 섞임</option></select></label>
+      <label>실내 / 야외<select name="io"><option value="">선택</option><option>실내 (체육관·강당)</option><option>야외 (운동장·잔디)</option><option>아직 미정</option></select></label>
+    </div>
+    <label>궁금한 점이나 요청사항<textarea name="memo" rows="4" placeholder="행사 이름, 진행 시간, 예산 등 자유롭게 적어주세요."></textarea></label>
+    <label class="agree"><input type="checkbox" name="agree"><span>신청 확인과 연락을 위해 이름·연락처를 받는 것에 동의합니다. <em>*</em></span></label>
+    <p class="err" id="aerr" role="alert"></p>
+    <button class="btn fill big-btn" type="submit">신청 보내기</button>
+  </form>
+</div>
+<div class="wrap"><div class="done" id="done" hidden="" tabindex="-1">
+  <h3>거의 다 됐어요! 아래 버튼으로 보내주세요</h3>
+  <p class="lead" style="margin-top:6px">문자 앱이 열리면 내용이 채워져 있어요. 문자 앱이 안 열리면 [내용 복사]를 눌러 담당 번호로 보내주세요.</p>
+  <pre id="sum"></pre>
+  <div class="btns" id="sendBtns"></div>
+</div></div>
+</section>
+<section class="band soft" id="contact"><div class="wrap contact">
+  <div>
+    <span class="tag">문의하기</span>
+    <h2>원하는 날짜와 장소를 알려주세요</h2>
+    <p class="lead">프로그램별 담당 번호로 전화나 문자 주시면 일정과 진행 방식을 바로 안내해 드립니다.</p>
+    <div class="cards" style="margin-top:28px">
+      <div class="card"><small>레이저 서바이벌</small><a href="tel:01055430682">010-5543-0682</a></div>
+      <div class="card"><small>교육 문의 (우주·천문 · 스마트팜)</small><a href="tel:01065550302">010-6555-0302</a></div>
+      <div class="card"><small>진로·강연 문의</small><a href="tel:01082570857">010-8257-0857</a></div>
+    </div>
+  </div>
+  <div>
+  <div class="sns-big"><a class="big sns-youtube" data-link="youtube" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"></rect><path d="M10 9l5 3-5 3z" fill="#fff"></path></svg><span>유튜브</span></a><a class="big sns-blog" data-link="blog" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="16" rx="4" fill="currentColor"></rect><path d="M8 7v8h3.2c1.6 0 2.6-.8 2.6-2.2 0-1-.6-1.6-1.4-1.8.6-.3 1-.8 1-1.6C13.4 7.7 12.5 7 11 7zm1.8 1.5h1.1c.6 0 .9.3.9.8s-.3.8-.9.8H9.8zm0 3h1.3c.7 0 1 .3 1 .9s-.3.9-1 .9H9.8z" fill="#fff"></path><path d="M10 19l2 2.5 2-2.5z" fill="currentColor"></path></svg><span>블로그</span></a><a class="big sns-instagram" data-link="instagram" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.2"></rect><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"></circle><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"></circle></svg><span>인스타그램</span></a></div>
+  <div class="linked edit-only">
+    <b>SNS 주소 넣기</b>
+    <label>유튜브 채널 주소<input type="url" data-lin="youtube" placeholder="https://www.youtube.com/@..."></label>
+    <label>네이버 블로그 주소<input type="url" data-lin="blog" placeholder="https://blog.naver.com/..."></label>
+    <label>인스타그램 주소<input type="url" data-lin="instagram" placeholder="https://www.instagram.com/..."></label>
+    <p class="msg">주소를 붙여 넣고 오른쪽 아래 [저장]을 누르세요. https:// 로 시작해야 해요.</p>
+  </div>
+  <dl class="info">
+    <div><dt>이메일</dt><dd>tansung0710@naver.com</dd></div>
+    <div><dt>오시는 길</dt><dd>부산광역시 강서구 명지국제2로28번길 3 동건프라자 607호 (우) 46726<br><a class="btn" href="https://map.naver.com/p/search/부산 강서구 명지국제2로28번길 3" target="_blank" rel="noopener">네이버 지도에서 보기</a></dd></div>
+    <div><dt>블로그</dt><dd>blog.naver.com/tansung202</dd></div>
+    <div><dt>인스타그램</dt><dd>tansung_survival</dd></div>
+    <div><dt>출장 지역</dt><dd>부산·울산·경남을 중심으로 전국 어디든 협의 가능합니다.</dd></div>
+  </dl>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap foot"><span>© 탄성 TANSUNG · 과학 · 교육 · 체험</span><span class="sns-foot"><a class="ico sns-youtube" data-link="youtube" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"></rect><path d="M10 9l5 3-5 3z" fill="#fff"></path></svg><span>유튜브</span></a><a class="ico sns-blog" data-link="blog" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="16" rx="4" fill="currentColor"></rect><path d="M8 7v8h3.2c1.6 0 2.6-.8 2.6-2.2 0-1-.6-1.6-1.4-1.8.6-.3 1-.8 1-1.6C13.4 7.7 12.5 7 11 7zm1.8 1.5h1.1c.6 0 .9.3.9.8s-.3.8-.9.8H9.8zm0 3h1.3c.7 0 1 .3 1 .9s-.3.9-1 .9H9.8z" fill="#fff"></path><path d="M10 19l2 2.5 2-2.5z" fill="currentColor"></path></svg><span>블로그</span></a><a class="ico sns-instagram" data-link="instagram" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.2"></rect><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"></circle><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"></circle></svg><span>인스타그램</span></a></span></div></footer>
+</div>
+<script id="state" type="application/json">{"slots":{"laser":"/assets/1e20f20ca32ac86105003e6fe245de0f.jpg","star":"/assets/b9b1ace0cd2db21b40a93b185a9805cc.jpg","farm":"/assets/ed5bc372500d8cb39105c336e5b29387.jpg","heroPoster":"/assets/5bce330d515ae25060685fbc97c75b81.jpg","laserBg":"/assets/eede343cf61f8ab444758a2cfd039430.jpg","career":"/assets/49d33a2fab6d828ed47edb5bded4de0b.jpg"},"items":[{"type":"image","cat":"laser","cap":"레이저 건과 진동 조끼","url":"/assets/3fd3b4fbfd3adad08ac118793bf75a71.jpg"},{"type":"image","cat":"laser","cap":"엄폐물 뒤에서 작전 중","url":"/assets/eede343cf61f8ab444758a2cfd039430.jpg"},{"type":"image","cat":"laser","cap":"","url":"/assets/00034e00c1f85e6498fe7fe265f81284.jpg"},{"type":"image","cat":"laser","cap":"","url":"/assets/b2951ab4718a9a6da66ed93d0bec41b5.jpg"},{"type":"image","cat":"laser","cap":"","url":"/assets/27062665177992b51eb0bf52ad4fbc4c.jpg"},{"type":"video","cat":"laser","cap":"탄성 레이저 서바이벌 홍보영상","url":"/assets/7788e9925ef2dada03e9986acd01377e.mp4"},{"type":"video","cat":"laser","cap":"삼성중학교 체육대회 ","url":"/assets/d7cbdf415c16e456e68ffa773ecb9956.mp4"},{"type":"video","cat":"laser","cap":"영동청소년 어울림마당","url":"/assets/e734c7e40badef044693c42e0d496d32.mp4"},{"type":"image","cat":"star","cap":"망원경으로 본 밤하늘","url":"/assets/5a15fefbdea8e73a4f889a966798640b.jpg"},{"type":"image","cat":"farm","cap":"탁상형 스마트팜 재배기","url":"/assets/9e04bc5c55922c44437e9159330ec276.jpg"},{"type":"image","cat":"farm","cap":"재배기에서 자라는 채소","url":"/assets/5fde50fbc8948a097f016aa2c130c762.jpg"},{"type":"image","cat":"farm","cap":"실내 스마트팜 캐비닛","url":"/assets/683cbecbbcd147622943f34afba7ec45.jpg"},{"type":"image","cat":"farm","cap":"수직 수경재배 시설","url":"/assets/ac181723bc932fde4dbc774c50cd8893.jpg"}],"heroList":["/assets/0a55c4fd4b220f6133701b29b908f9f0.mp4","/assets/d7cbdf415c16e456e68ffa773ecb9956.mp4","/assets/e734c7e40badef044693c42e0d496d32.mp4"],"links":{"instagram":"https://www.instagram.com/tansung_survival/","blog":"https://blog.naver.com/tansung202"},"lecturers":[{"name":"박근일","role":"말투 강연가","url":"https://dreamtime-homepage.vercel.app/","logo":"/assets/0b406db5f12297ee57986267e2172aec.jpg"}],"partners":[{"name":"스페이스이음","url":"https://spaceeum.kr","logo":"/assets/718b2776216448d8289a662e541eb04f.png"},{"name":"올치 그로우","url":"http://funcoop.kr/","logo":"/assets/9e9cac26b10af29530835e1f5daf97b7.png"},{"name":"천문학부산지부","url":"","logo":""}]}</script>
+<script id="main">
+{
+const PRISTINE = document.getElementById('app').outerHTML;
+const S = JSON.parse(document.getElementById('state').textContent);
+const CATS = {all:'전체', laser:'레이저 서바이벌', star:'천체', farm:'스마트팜', career:'진로·강연'};
+const okUrl = u => typeof u==='string' && (u.startsWith('/assets/') || u.startsWith('data:image/'));
+let dirty = 0, assets = null, art = null;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s,r=document) => r.querySelector(s), $$ = (s,r=document) => [...r.querySelectorAll(s)];
+
+const okV = u => typeof u==='string' && u.startsWith('/assets/');
+const ytOk = u => typeof u==='string' && /^https:\/\/(www\.|m\.)?(youtube\.com\/(watch\?|shorts\/|live\/|embed\/)|youtu\.be\/)[^\s"'<>]+$/.test(u);
+const slots = () => {
+  $$('img[data-slot]').forEach(im => { const u = S.slots[im.dataset.slot]; if (okUrl(u)) im.src = u; });
+  heroInit();
+};
+let hi = 0;
+const HV = () => (S.heroList || []).filter(okV);
+function heroPlay(i){
+  const L = HV(), v = $('#heroV'), bg = $('#heroBg');
+  if (!L.length){ v.removeAttribute('src'); bg.removeAttribute('src'); $('#dots').textContent=''; return; }
+  hi = (i + L.length) % L.length;
+  v.loop = bg.loop = L.length === 1;
+  v.src = L[hi]; bg.src = L[hi];
+  v.play().catch(()=>{}); if (!reduce) bg.play().catch(()=>{});
+  $$('#dots button').forEach((b,k) => b.setAttribute('aria-current', String(k===hi)));
+}
+function heroInit(){
+  const L = HV(), d = $('#dots'); d.textContent = '';
+  if (okV(S.slots.heroPoster)) $('#heroV').poster = S.slots.heroPoster;
+  if (L.length > 1) L.forEach((u,k) => { const b = document.createElement('button'); b.type='button'; b.setAttribute('aria-label', (k+1) + '번 영상'); b.onclick = () => heroPlay(k); d.append(b); });
+  heroPlay(Math.min(hi, Math.max(L.length-1,0)));
+  heroList();
+}
+function heroList(){
+  const box = $('#hlist'); if (!box || !assets) return; box.textContent = '';
+  const t = document.createElement('b'); t.textContent = '첫 화면 영상 (순서대로 돌아가며 재생)'; box.append(t);
+  const ol = document.createElement('ol');
+  (S.heroList||[]).forEach((u,k) => {
+    const li = document.createElement('li'), sp = document.createElement('span'); sp.textContent = (k+1) + '번 영상';
+    const pl = document.createElement('button'); pl.type='button'; pl.textContent='보기'; pl.onclick = () => heroPlay(k);
+    const up = document.createElement('button'); up.type='button'; up.textContent='앞으로'; up.onclick = () => { if(k>0){ const L=S.heroList; [L[k-1],L[k]]=[L[k],L[k-1]]; mark(); heroInit(); } };
+    const del = document.createElement('button'); del.type='button'; del.textContent='빼기'; del.onclick = () => { S.heroList.splice(k,1); mark(); heroInit(); };
+    li.append(sp, pl, up, del); ol.append(li);
+  });
+  const add = document.createElement('button'); add.type='button'; add.className='add'; add.textContent='영상 추가';
+  add.onclick = async () => {
+    const fs = await pick('video/mp4,video/webm,video/quicktime', true);
+    for (const f of fs){ add.textContent = '올리는 중…';
+      try { const u = await upload(f, {textContent:''}); (S.heroList = S.heroList || []).push(u); mark(); }
+      catch(e){ add.textContent = (e && e.message) ? e.message : '실패'; await new Promise(r=>setTimeout(r,2500)); } }
+    heroInit();
+  };
+  box.append(ol, add);
+}
+{ const sb = $('.sound'), pv = $('#heroV');
+  sb.onclick = () => { const on = pv.muted; pv.muted = !on; sb.setAttribute('aria-pressed', String(on)); sb.textContent = on ? '소리 끄기' : '소리 켜기'; if (on) pv.play().catch(()=>{}); };
+  pv.addEventListener('ended', () => heroPlay(hi + 1));
+}
+
+function card(it){
+  const f = document.createElement('figure'); f.className = 'item';
+  let m;
+  if (it.type === 'yt'){ const ok = ytOk(it.url); m = document.createElement(ok ? 'a' : 'div'); m.className = 'ytc'; if (ok){ m.href = it.url; m.target = '_blank'; m.rel = 'noopener'; } m.innerHTML = '<span class="ytp"></span><b>유튜브에서 보기</b>'; if (okUrl(it.poster)){ m.classList.add('hasp'); const pi = document.createElement('img'); pi.className = 'ytimg'; pi.alt = ''; pi.src = it.poster; m.prepend(pi); } }
+  else if (it.type === 'video'){ m = document.createElement('video'); m.controls = true; m.preload = 'metadata'; m.playsInline = true; if (okUrl(it.poster)) m.poster = it.poster; }
+  else { m = document.createElement('img'); m.loading = 'lazy'; m.alt = it.cap || CATS[it.cat] || '현장 사진'; m.addEventListener('click', () => openLb(it.url)); }
+  if (it.type !== 'yt' && okUrl(it.url)) m.src = it.url;
+  f.append(m);
+  const c = document.createElement('figcaption'); c.textContent = it.cap || ''; f.append(c);
+  if (assets){
+    const ctl = document.createElement('div'); ctl.className = 'ctl edit-only edit-flex';
+    const up = document.createElement('button'); up.textContent = '앞으로'; up.type='button';
+    up.onclick = () => { const i = S.items.indexOf(it); if (i>0){ S.items.splice(i,1); S.items.splice(i-1,0,it); mark(); render(); } };
+    const del = document.createElement('button'); del.textContent = '삭제'; del.type='button';
+    del.onclick = () => { S.items.splice(S.items.indexOf(it),1); mark(); render(); };
+    if (it.type === 'video' || it.type === 'yt'){
+      const pb = document.createElement('button'); pb.type = 'button'; pb.textContent = it.poster ? '이미지 바꾸기' : '대표 이미지';
+      pb.onclick = async () => { const [fl] = await pick('image/*', false); if (!fl) return; pb.textContent = '올리는 중…';
+        try { it.poster = await upload(fl, {textContent:''}); mark(); render(); } catch(e){ pb.textContent = (e && e.message && e.message.includes('20MB')) ? '20MB 넘음' : '실패, 다시'; } };
+      ctl.append(pb);
+      if (it.poster){ const pd = document.createElement('button'); pd.type = 'button'; pd.textContent = '이미지 빼기'; pd.onclick = () => { delete it.poster; mark(); render(); }; ctl.append(pd); }
+    }
+    ctl.append(up, del); f.append(ctl);
+    const inp = document.createElement('input'); inp.className = 'capin edit-only'; inp.value = it.cap || ''; inp.placeholder = '설명 입력'; inp.setAttribute('aria-label','설명');
+    inp.oninput = () => { it.cap = inp.value.slice(0,80); c.textContent = it.cap; mark(); };
+    f.append(inp);
+  }
+  return f;
+}
+
+
+/* 협력업체 */
+const host = u => { try { return new URL(u).hostname.replace(/^www\./,''); } catch(_){ return ''; } };
+let lecPhoto = '';
+function lecAdd(){
+  const add = $('#lAdd'); if (!add) return;
+  const msg = $('#lLogoMsg');
+  $('#lLogo').onclick = async () => { const [f] = await pick('image/*', false); if (!f) return;
+    try { lecPhoto = await upload(f, msg); mark(); msg.textContent = '사진을 골랐어요.'; } catch(_){ msg.textContent = '올리지 못했어요. 다시 시도해 주세요.'; } };
+  add.onclick = () => { const n = $('#lName').value.trim(), u = $('#lUrl').value.trim();
+    if (!n) return msg.textContent = '이름을 적어주세요.';
+    if (u && !/^https:\/\/[^\s"'<>]+$/.test(u)) return msg.textContent = '주소는 https:// 로 시작해야 해요.';
+    (S.lecturers = S.lecturers || []).push({name:n.slice(0,40), role:$('#lRole').value.trim().slice(0,40), url:u, logo:lecPhoto});
+    lecPhoto = ''; ['#lName','#lRole','#lUrl'].forEach(s => $(s).value = ''); msg.textContent = ''; mark(); partners(); };
+}
+function partners(){
+  cardList('#pgrid', 'partners', '함께할 협력업체를 모으고 있어요.');
+  cardList('#lgrid', 'lecturers', '강사 소개를 준비하고 있어요.');
+  lecAdd();
+}
+function cardList(sel, key, emptyText){
+  const G = $(sel); if (!G) return; G.textContent = '';
+  const L = S[key] = S[key] || [];
+  L.forEach((p,k) => {
+    const link = /^https?:\/\/[^\s"'<>]+$/.test(p.url||'');
+    const el = document.createElement(link ? 'a' : 'div'); el.className = 'pc';
+    if (link){ el.href = p.url; el.target = '_blank'; el.rel = 'noopener'; }
+    const lg = document.createElement('span'); lg.className = 'plogo';
+    if (okUrl(p.logo)){ const im = document.createElement('img'); im.src = p.logo; im.alt = (p.name||'') + ' 로고'; lg.append(im); }
+    else { const ini = document.createElement('span'); ini.className = 'pini'; ini.textContent = (p.name||'?').trim().charAt(0); lg.append(ini); }
+    const nm = document.createElement('b'); nm.textContent = p.name || '';
+    el.append(lg, nm);
+    if (p.role){ const r = document.createElement('small'); r.textContent = p.role; el.append(r); }
+    if (link){ const h = document.createElement('small'); h.className = 'hst'; h.textContent = host(p.url); const g = document.createElement('span'); g.className = 'go'; g.textContent = '바로가기 →'; el.append(h, g); }
+    if (assets){
+      const ctl = document.createElement('div'); ctl.className = 'ctl edit-only edit-flex';
+      const up = document.createElement('button'); up.type='button'; up.textContent='앞으로';
+      up.onclick = e => { e.preventDefault(); if (k>0){ [L[k-1],L[k]]=[L[k],L[k-1]]; mark(); partners(); } };
+      const del = document.createElement('button'); del.type='button'; del.textContent='삭제';
+      del.onclick = e => { e.preventDefault(); L.splice(k,1); mark(); partners(); };
+      ctl.append(up, del); el.append(ctl);
+      const ed = document.createElement('span'); ed.className = 'pedit';
+      const ni = document.createElement('input'); ni.value = p.name||''; ni.setAttribute('aria-label','이름'); ni.maxLength = 40;
+      const ui = document.createElement('input'); ui.type='url'; ui.value = p.url||''; ui.placeholder='https://...'; ui.setAttribute('aria-label','주소');
+      const lb2 = document.createElement('button'); lb2.type='button'; lb2.textContent = key === 'lecturers' ? (okUrl(p.logo) ? '프로필 사진 바꾸기' : '프로필 사진 올리기') : '로고 바꾸기';
+      [ni,ui,lb2].forEach(x => x.addEventListener('click', e => e.preventDefault()));
+      ni.onchange = () => { p.name = ni.value.trim().slice(0,40); mark(); partners(); };
+      ui.onchange = () => { const v = ui.value.trim(); if (!v || httpsOk(v)){ p.url = v; mark(); partners(); } else { ui.setCustomValidity('https:// 로 시작하는 주소를 넣어주세요'); ui.reportValidity(); } };
+      lb2.onclick = async e => { e.preventDefault(); const [f] = await pick('image/*', false); if (!f) return; lb2.textContent = '올리는 중…';
+        try { p.logo = await upload(f, {textContent:''}); mark(); partners(); } catch(err){ lb2.textContent = '실패, 다시'; } };
+      ed.append(ni, ui, lb2); el.append(ed);
+    }
+    G.append(el);
+  });
+  if (!L.length){ const e = document.createElement('p'); e.className = 'empty'; e.style.gridColumn = '1/-1'; e.textContent = emptyText; G.append(e); }
+}
+function render(){
+  partners();
+  $$('[data-gal]').forEach(G => {
+    const k = G.dataset.gal, t = G.dataset.type;
+    const list = S.items.filter(i => i.cat===k && (i.type===t || (t==='video' && i.type==='yt')));
+    G.textContent = '';
+    list.forEach(i => G.append(card(i)));
+    if (!list.length){ const p = document.createElement('p'); p.className = 'empty'; p.style.gridColumn = '1/-1'; p.textContent = t==='video' ? '영상이 곧 올라옵니다.' : '사진이 곧 올라옵니다.'; G.append(p); }
+  });
+}
+
+const lb = document.createElement('div'); lb.className = 'lb'; lb.innerHTML = '<button type="button">닫기</button><img alt="">';
+document.body.append(lb);
+function openLb(u){ if (!okUrl(u)) return; $('img',lb).src = u; lb.classList.add('on'); $('button',lb).focus(); }
+lb.onclick = e => { if (e.target !== $('img',lb)) lb.classList.remove('on'); };
+addEventListener('keydown', e => { if (e.key==='Escape') lb.classList.remove('on'); });
+
+const LDEF = {youtube:'https://www.youtube.com/results?search_query=%ED%83%84%EC%84%B1+%EB%A0%88%EC%9D%B4%EC%A0%80+%EC%84%9C%EB%B0%94%EC%9D%B4%EB%B2%8C', blog:'https://search.naver.com/search.naver?where=blog&query=%ED%83%84%EC%84%B1+%EB%A0%88%EC%9D%B4%EC%A0%80+%EC%84%9C%EB%B0%94%EC%9D%B4%EB%B2%8C', instagram:'https://www.instagram.com/tansung_survival/'};
+const httpsOk = u => typeof u==='string' && /^https:\/\/[^\s"'<>]+$/.test(u);
+function links(){ S.links = S.links || {}; $$('a[data-link]').forEach(a => { const u = S.links[a.dataset.link]; a.href = httpsOk(u) ? u : LDEF[a.dataset.link]; }); const ef = $('#extForm'); if (ef){ const u = S.links.form; ef.hidden = !httpsOk(u); if (httpsOk(u)) ef.href = u; } }
+
+/* 화면 넘기기: #laser #star #farm 은 각 프로그램 화면, 나머지는 처음 화면 */
+const VIEWS = ['laser','star','farm','career','about'];
+let cur = null;
+function route(){
+  const h = decodeURIComponent(location.hash.slice(1));
+  const base = h.split('-')[0];
+  let v = VIEWS.includes(base) ? base : (['apply','contact'].includes(h) ? (cur || 'home') : 'home');
+  if (v !== cur){
+    $$('.view').forEach(el => el.hidden = el.dataset.view !== v);
+    $$('[data-nav]').forEach(a => { if (a.dataset.nav === v || (a.dataset.nav==='about' && ['story','guide','history','faq'].includes(v))) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+    const hv = $('#heroV'), hb = $('#heroBg');
+    if (v === 'home'){ hv.play().catch(()=>{}); if (!reduce) hb.play().catch(()=>{}); } else { hv.pause(); hb.pause(); }
+    cur = v;
+    { ['apply','contact'].forEach(id => { const el = document.getElementById(id); if (el) el.hidden = v === 'about'; }); const pt = document.getElementById('partners'); if (pt) pt.hidden = !['home','about'].includes(v); }
+  }
+  const target = h && h !== v && h !== 'top' && document.getElementById(h);
+  if (target) requestAnimationFrame(() => target.scrollIntoView({block:'start'}));
+  else scrollTo({top:0,behavior:'instant'});
+}
+addEventListener('hashchange', route);
+links();
+slots(); render(); route();
+{ // 신청서
+  const f = $('#af'), err = $('#aerr'), done = $('#done');
+  $$('a.pick').forEach(a => a.addEventListener('click', () => { $$('#af input[name=prog]').forEach(c => { c.checked = c.dataset.k === a.dataset.pick; }); }));
+  const NUM = {laser:['010-5543-0682','01055430682','레이저 서바이벌 담당'], other:['010-6555-0302','01065550302','교육 담당 (우주·천문·스마트팜)'], career:['010-8257-0857','01082570857','진로·강연 담당']};
+  f.addEventListener('submit', e => {
+    e.preventDefault(); err.textContent = '';
+    const d = new FormData(f), progs = d.getAll('prog');
+    const ks = $$('#af input[name=prog]:checked').map(c => c.dataset.k);
+    const g = k => String(d.get(k) || '').trim();
+    if (!progs.length) return err.textContent = '신청할 프로그램을 하나 이상 골라주세요.';
+    if (!g('name')) return err.textContent = '담당자 이름을 적어주세요.', $('#af [name=name]').focus();
+    if (g('tel').replace(/\D/g,'').length < 9) return err.textContent = '연락받으실 번호를 정확히 적어주세요.', $('#af [name=tel]').focus();
+    if (!d.get('agree')) return err.textContent = '이름·연락처 수집에 동의해 주셔야 신청할 수 있어요.';
+    const rows = [['신청 프로그램', progs.join(', ')],['단체·기관', g('org')],['담당자', g('name')],['연락처', g('tel')],['희망 날짜', g('date')],['진행 장소', g('place')],['예상 인원', g('count')],['참여 대상', g('who')],['실내/야외', g('io')],['요청사항', g('memo')]].filter(r => r[1]);
+    const text = '[탄성 체험 신청서]\n' + rows.map(r => r[0] + ': ' + r[1]).join('\n');
+    $('#sum').textContent = text;
+    const box = $('#sendBtns'); box.textContent = '';
+    const targets = [];
+    if (ks.includes('laser')) targets.push(NUM.laser);
+    if (ks.includes('star') || ks.includes('farm')) targets.push(NUM.other);
+    if (ks.includes('career')) targets.push(NUM.career);
+    targets.forEach(t => {
+      const a = document.createElement('a'); a.className = 'btn fill'; a.href = 'sms:' + t[1] + '?&body=' + encodeURIComponent(text);
+      a.textContent = t[0] + '로 문자 보내기'; const sm = document.createElement('small'); sm.textContent = t[2]; a.append(sm); box.append(a);
+    });
+    const cp = document.createElement('button'); cp.type = 'button'; cp.className = 'btn'; cp.textContent = '내용 복사';
+    cp.onclick = async () => { try { await navigator.clipboard.writeText(text); cp.textContent = '복사했어요'; } catch(_){ cp.textContent = '위 내용을 길게 눌러 복사해 주세요'; } };
+    box.append(cp);
+    done.hidden = false; done.focus(); done.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
+  });
+}
+
+
+/* ---------- 편집 기능 (편집 권한이 있는 사람에게만 보임) ---------- */
+let bar, status;
+function mark(){ dirty++; if (status) status.textContent = '저장 안 된 변경 ' + dirty + '건'; }
+function pick(accept, multiple){
+  return new Promise(res => { const i = document.createElement('input'); i.type='file'; i.accept=accept; i.multiple=multiple; i.onchange = () => res([...i.files]); i.click(); });
+}
+async function upload(file, msg){
+  if (file.size > 20*1024*1024) throw new Error(file.name + ' 파일이 20MB를 넘어요.');
+  msg.textContent = file.name + ' 올리는 중…';
+  /* 파일 이름에 한글·공백·괄호·특수문자가 있으면 올리기가 실패하므로, 안전한 영문 이름으로 바꿔서 올립니다 */
+  const m = /\.([A-Za-z0-9]{1,5})$/.exec(file.name || ''), ext = m ? m[1].toLowerCase() : '';
+  const mime = file.type || ({jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',gif:'image/gif',heic:'image/heic',mp4:'video/mp4',mov:'video/quicktime',webm:'video/webm'})[ext] || 'application/octet-stream';
+  let body = file, outExt = ext, outMime = mime;
+  if (/^(heic|heif)$/.test(ext) || /hei[cf]/i.test(file.type || '')){
+    /* HEIC는 대부분 브라우저에서 안 보이므로 JPG로 바꿔서 올립니다 */
+    try {
+      const bmp = await createImageBitmap(file);
+      const cv = document.createElement('canvas'); cv.width = bmp.width; cv.height = bmp.height;
+      cv.getContext('2d').drawImage(bmp, 0, 0);
+      body = await new Promise((ok, no) => cv.toBlob(b => b ? ok(b) : no(new Error('x')), 'image/jpeg', 0.92));
+      outExt = 'jpg'; outMime = 'image/jpeg';
+    } catch(_){ throw new Error('HEIC 사진을 이 브라우저에서 바꿀 수 없어요. JPG로 저장해서 올려주세요.'); }
+  }
+  const safe = new File([body], 'upload-' + Date.now() + '-' + Math.floor(Math.random()*1000) + (outExt ? '.' + outExt : ''), {type: outMime});
+  const r = await assets.upload(safe);
+  return '/_blob/' + r.id;
+}
+function setupUpl(box){
+  const kind = box.dataset.kind, msg = $('.msg', box), base = msg.textContent;
+  if (kind==='video'){
+    const yi = document.createElement('input'); yi.type = 'url'; yi.placeholder = '유튜브 영상 주소 붙여넣기 (https://youtu.be/...)'; yi.setAttribute('aria-label','유튜브 영상 주소');
+    yi.style.cssText = 'flex:1 1 260px;min-height:44px;font:16px "Noto Sans KR",sans-serif;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)';
+    const yb = document.createElement('button'); yb.type = 'button'; yb.className = 'btn'; yb.textContent = '유튜브 링크 추가';
+    yb.onclick = () => { const u = yi.value.trim();
+      if (!ytOk(u)){ msg.textContent = '유튜브 영상 주소(https://youtu.be/… 또는 https://www.youtube.com/watch?v=…)를 붙여 넣어 주세요.'; yi.focus(); return; }
+      const ti = $('input', box); S.items.unshift({type:'yt', cat:box.dataset.cat, cap:ti.value.slice(0,80), url:u}); ti.value = ''; yi.value = ''; mark(); render();
+      msg.textContent = '유튜브 링크를 추가했어요. 오른쪽 아래 [저장]을 눌러야 홈페이지에 반영됩니다.'; };
+    msg.before(yi, yb);
+  }
+  $('button', box).onclick = async () => {
+    const files = await pick(kind==='video' ? 'video/mp4,video/webm,video/quicktime' : 'image/*', true);
+    const cat = box.dataset.cat, cap = $('input', box).value.slice(0,80);
+    let n = 0;
+    for (const f of files){
+      try { const url = await upload(f, msg); S.items.unshift({type:kind, cat, cap, url}); n++; mark(); }
+      catch(e){ msg.textContent = (e && e.message) ? e.message : '올리지 못했어요. 다시 시도해 주세요.'; await new Promise(r=>setTimeout(r,2500)); }
+    }
+    $('input', box).value = '';
+    render();
+    msg.textContent = n ? n + '개를 올렸어요. 오른쪽 아래 [저장]을 눌러야 홈페이지에 반영됩니다.' : base;
+  };
+}
+function setupSwap(){
+  $$('[data-swap]').forEach(b => b.onclick = async () => {
+    const isV = b.dataset.accept==='video'; const [f] = await pick(isV ? 'video/mp4,video/webm,video/quicktime' : 'image/*', false); if (!f) return;
+    b.textContent = '올리는 중…';
+    try { S.slots[b.dataset.swap] = await upload(f, {textContent:''}); if (isV) delete S.slots[b.dataset.swap + 'Poster']; slots(); mark(); }
+    catch(e){ b.textContent = (e && e.message && e.message.includes('20MB')) ? '20MB 넘음' : '실패, 다시'; return; }
+    b.textContent = isV ? '영상 바꾸기' : '사진 바꾸기';
+  });
+}
+function esc(s){ return s.replace(/</g,'\\u003c'); }
+async function save(){
+  if (!art){ status.textContent = '저장 권한이 없어요.'; return; }
+  status.textContent = '저장 중…';
+  const html = '<!DOCTYPE html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>탄성 레이저서바이벌 · 천체 · 스마트팜</title>\n'
+    + '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">\n'
+    + document.getElementById('css').outerHTML + '\n</head>\n<body>\n' + PRISTINE
+    + '\n<script id="state" type="application/json">' + esc(JSON.stringify(S)) + '</' + 'script>\n'
+    + document.getElementById('main').outerHTML + '\n</body>\n</html>\n';
+  try { await art.publish(html); dirty = 0; status.textContent = '저장했어요'; }
+  catch(e){ status.textContent = (e && /conflict/i.test(String(e.code||e.message))) ? '다른 곳에서 먼저 저장됐어요. 새로고침 후 다시 해주세요.' : '저장하지 못했어요. 다시 눌러 주세요.'; }
+}
+(async () => {
+  try { assets = await claude.use('assets'); art = await claude.use('artifact'); } catch(e){ assets = null; }
+  if (!assets) return;
+  render();
+  bar = document.createElement('div'); bar.className = 'editbar';
+  const tog = document.createElement('button'); tog.type='button'; tog.textContent = '편집하기';
+  status = document.createElement('span');
+  const sv = document.createElement('button'); sv.type='button'; sv.className = 'save edit-only'; sv.textContent = '저장';
+  tog.onclick = () => { const on = document.body.classList.toggle('editing'); tog.textContent = on ? '편집 끝내기' : '편집하기'; };
+  sv.onclick = save;
+  bar.append(tog, status, sv); document.body.append(bar);
+  $$('.upl').forEach(setupUpl); setupSwap(); heroList();
+  { let logo = '';
+    $('#pLogo').onclick = async () => { const [f] = await pick('image/*', false); if (!f) return; $('#pLogoMsg').textContent = '올리는 중…';
+      try { logo = await upload(f, {textContent:''}); $('#pLogoMsg').textContent = f.name + ' 준비됨'; } catch(e){ $('#pLogoMsg').textContent = (e && e.message) || '올리지 못했어요'; } };
+    $('#pAdd').onclick = () => { const n = $('#pName').value.trim().slice(0,40), u = $('#pUrl').value.trim();
+      if (!n){ $('#pLogoMsg').textContent = '이름을 적어주세요.'; $('#pName').focus(); return; }
+      if (u && !httpsOk(u)){ $('#pLogoMsg').textContent = '주소는 https:// 로 시작해야 해요.'; $('#pUrl').focus(); return; }
+      (S.partners = S.partners || []).push({name:n, url:u, logo}); logo = ''; $('#pName').value = ''; $('#pUrl').value = ''; $('#pLogoMsg').textContent = '추가했어요. [저장]을 눌러주세요.'; mark(); partners(); };
+  }
+  $$('[data-lin]').forEach(i => { i.value = (S.links||{})[i.dataset.lin] || ''; i.oninput = () => { const v = i.value.trim();
+    if (!v){ delete S.links[i.dataset.lin]; links(); mark(); i.setCustomValidity(''); return; }
+    if (httpsOk(v)){ S.links[i.dataset.lin] = v; links(); mark(); i.setCustomValidity(''); } else i.setCustomValidity('https:// 로 시작하는 주소를 넣어주세요'); i.reportValidity(); }; });
+  addEventListener('beforeunload', e => { if (dirty) e.preventDefault(); });
+})();
+}
+</script>
+</body>
+</html>
