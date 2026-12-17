@@ -427,6 +427,16 @@ a.ytc:hover .ytp{filter:brightness(1.15)}
 .sc-c{font-weight:700;color:var(--kd)}
 @media(max-width:860px){.sc-wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.sc-d{min-height:52px;align-items:center;padding:4px 2px}.sc-evs{display:flex;flex-wrap:wrap;gap:3px;justify-content:center}.sc-e{font-size:0;width:9px;height:9px;padding:0;border-radius:50%}.sc-f{padding:0 14px;font-size:14px}}
+
+.ad{margin-top:36px;padding:20px;border:2px dashed var(--line);border-radius:16px;background:#fffdf5}
+.ad h3{margin:0 0 6px}.ad p{margin:0 0 12px;font-size:14px;opacity:.75}
+.ad input,.ad select{font:inherit;padding:9px 10px;border:1px solid #cfc9b8;border-radius:8px;width:100%;box-sizing:border-box;background:#fff}
+.ad-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;border:1px solid #e3dec9;border-radius:12px;margin-top:10px;background:#fff}
+.ad-row .full{grid-column:1/-1}.ad-row label{font-size:12px;opacity:.7;display:block;margin-bottom:3px}
+.ad-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.ad button{font:inherit;font-weight:800;padding:10px 16px;border-radius:10px;border:0;cursor:pointer;background:#16140f;color:#fff}
+.ad button.sub{background:#e9e4d2;color:#16140f}.ad button.del{background:#c8371e}
+#adMsg{margin-top:10px;font-weight:700;min-height:1.2em}
 </style>
 </head>
 <body>
@@ -500,6 +510,13 @@ a.ytc:hover .ytp{filter:brightness(1.15)}
       <div class="sc-days" id="scDays"></div>
     </div>
     <div><h3 class="sc-h">다가오는 일정</h3><ol class="sc-list" id="scList"></ol></div>
+  </div>
+  <div class="ad" id="scAdmin" hidden>
+    <h3>일정 관리 (관리자)</h3>
+    <p>비밀번호를 넣고 들어오면 일정을 추가·수정·삭제할 수 있어요. 저장하면 바로 사이트에 반영돼요.</p>
+    <div id="adLoginBox"><input type="password" id="adPw" placeholder="관리자 비밀번호" autocomplete="current-password"><div class="ad-btns"><button type="button" id="adLogin">들어가기</button></div></div>
+    <div id="adEdit" hidden><div id="adRows"></div><div class="ad-btns"><button type="button" class="sub" id="adAdd">+ 일정 추가</button><button type="button" id="adSave">저장하기</button></div></div>
+    <div id="adMsg" role="status"></div>
   </div>
 </div></section>
 <section class="band soft" id="platform"><div class="wrap">
@@ -1160,6 +1177,47 @@ slots(); render(); route();
     $('#scPrev').onclick = () => { st.m--; if (st.m < 0){ st.m = 11; st.y--; } draw(); };
     $('#scNext').onclick = () => { st.m++; if (st.m > 11){ st.m = 0; st.y++; } draw(); };
     draw();
+
+    /* 일정 불러오기: 저장소에 올려 둔 일정이 있으면 그걸로 바꿔 보여줍니다 */
+    fetch('/api/schedule',{cache:'no-store'}).then(r => r.ok ? r.json() : null).then(a => { if (Array.isArray(a)){ S.schedule = a; draw(); } }).catch(() => {});
+    /* 관리자 화면 (#admin) */
+    const adm = $('#scAdmin');
+    if (adm){
+      const api = '/api/schedule', msg = $('#adMsg'); let pw = '', rows = [];
+      const say = (t, bad) => { msg.textContent = t; msg.style.color = bad ? '#c8371e' : '#237a40'; };
+      const show = () => { adm.hidden = location.hash !== '#admin'; if (!adm.hidden) adm.scrollIntoView(); };
+      addEventListener('hashchange', show); show();
+      const field = (label, el, full) => { const w = mk('div', full ? 'full' : ''); w.append(mk('label', null, label), el); return w; };
+      const inp = (type, val, fn, ph) => { const i = mk('input'); i.type = type; i.value = val || ''; if (ph) i.placeholder = ph; i.oninput = () => fn(i.value); return i; };
+      function paint(){
+        const box = $('#adRows'); box.textContent = '';
+        rows.forEach((r, n) => {
+          const row = mk('div', 'ad-row');
+          const sel = mk('select'); Object.keys(NAME).forEach(k => { const o = mk('option', null, NAME[k]); o.value = k; sel.append(o); }); sel.value = r.c; sel.onchange = () => { r.c = sel.value; };
+          const del = mk('button', 'del', '삭제'); del.type = 'button'; del.onclick = () => { rows.splice(n, 1); paint(); };
+          row.append(field('날짜', inp('date', r.d, v => { r.d = v; })), field('끝나는 날 (하루면 비워 두세요)', inp('date', r.e, v => { r.e = v; })), field('분야', sel, true), field('제목', inp('text', r.t, v => { r.t = v; }, '예: 오륜정보학교'), true), field('시간 (선택)', inp('text', r.time, v => { r.time = v; }, '예: 오전 9시'), true), del);
+          box.append(row);
+        });
+      }
+      $('#adLogin').onclick = async () => {
+        pw = $('#adPw').value; say('확인 중…');
+        try {
+          const r = await fetch(api + '?verify=1', {headers: {'x-admin-password': pw}});
+          if (!r.ok){ say('비밀번호가 맞지 않거나 아직 설정되지 않았어요.', 1); return; }
+          rows = (S.schedule || []).map(e => Object.assign({}, e)); paint();
+          $('#adLoginBox').hidden = true; $('#adEdit').hidden = false; say('');
+        } catch (e){ say('연결이 안 돼요. 잠시 후 다시 해 주세요.', 1); }
+      };
+      $('#adAdd').onclick = () => { rows.push({d: today, c: 'laser', t: ''}); paint(); };
+      $('#adSave').onclick = async () => {
+        say('저장 중…');
+        try {
+          const r = await fetch(api, {method: 'PUT', headers: {'content-type': 'application/json', 'x-admin-password': pw}, body: JSON.stringify(rows)});
+          if (!r.ok){ say(r.status === 401 ? '비밀번호가 맞지 않아요.' : '저장에 실패했어요. (저장소가 아직 연결되지 않았을 수 있어요)', 1); return; }
+          S.schedule = await r.json(); rows = S.schedule.map(e => Object.assign({}, e)); paint(); draw(); say('저장했어요. 사이트에 바로 반영됐어요.');
+        } catch (e){ say('저장에 실패했어요. 다시 해 주세요.', 1); }
+      };
+    }
   }
 }
 
