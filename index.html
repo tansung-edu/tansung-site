@@ -537,7 +537,7 @@ a.ytc:hover .ytp{filter:brightness(1.15)}
     <div id="adPhotos" hidden>
       <h3 style="margin-top:26px">현장 사진 올리기</h3>
       <p>분야를 고르고, 사진 밑에 보일 장소·단체 이름을 적은 뒤 사진을 고르면 바로 홈페이지에 올라가요. 사진은 JPG·PNG·HEIC 모두 되고, 여러 장도 한 번에 올릴 수 있어요. 얼굴이 크게 나온 사진은 올리기 전에 모자이크해 주세요.</p>
-      <div class="ad-row"><div><label for="phCat">분야</label><select id="phCat"></select></div><div><label for="phCap">장소·단체 이름</label><input type="text" id="phCap" maxlength="80" placeholder="예: 학교 · ○○중학교 (학교·기업·수련관·교회·축제·캠프·기타)"></div></div>
+      <div class="ad-row"><div><label for="phCat">분야</label><select id="phCat"></select></div><div><label for="phCap">장소·단체 이름</label><input type="text" id="phCap" maxlength="80" placeholder="예: 학교 · ○○중학교 (학교·기업·수련관·교회·축제·캠프)"></div></div>
       <div class="ad-btns"><button type="button" id="phPick">사진 고르기</button></div>
       <div id="phMsg" role="status" style="margin-top:10px;font-weight:700;min-height:1.2em"></div>
       <div id="phList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:12px"></div>
@@ -1096,24 +1096,26 @@ function cardList(sel, key, emptyText){
   });
   if (!L.length){ const e = document.createElement('p'); e.className = 'empty'; e.style.gridColumn = '1/-1'; e.textContent = emptyText; G.append(e); }
 }
-const SPACES = ['학교','기업','수련관','교회','축제·캠프','기타'];
-const SPACE_RE = /^(학교|기업|수련관|교회|축제·캠프|기타)\s*·\s*/;
+const SPACES = ['학교','기업','수련관','교회','축제·캠프'];
+const SPACE_RE = /^(학교|기업|수련관|교회|축제·캠프)\s*·\s*/;
 function render(){
   partners();
   $$('[data-gal]').forEach(G => {
     const k = G.dataset.gal, t = G.dataset.type;
-    const list = S.items.filter(i => i.cat===k && (i.type===t || (t==='video' && i.type==='yt')));
+    /* "기타" 칸은 홈페이지에서 보이지 않게 해요 */
+    const list = S.items.filter(i => i.cat===k && (i.type===t || (t==='video' && i.type==='yt')) && !(t==='image' && /^기타\s*·/.test(i.cap || '')));
     G.textContent = '';
     /* 설명이 "학교 · ○○중학교" 형식이면 공간별로 나눠서 보여줘요 */
     const grouped = t==='image' && list.some(i => SPACE_RE.test(i.cap || ''));
     G.classList.toggle('grouped', grouped);
+    if (grouped) list.filter(i => !SPACE_RE.test(i.cap || '')).forEach(i => G.append(card(i)));
     if (grouped) SPACES.forEach(name => {
-      const part = list.filter(i => ((i.cap || '').match(SPACE_RE) || [0,'기타'])[1] === name);
+      const part = list.filter(i => ((i.cap || '').match(SPACE_RE) || [])[1] === name);
       if (!part.length) return;
       const h = document.createElement('h3'); h.className = 'gh'; h.textContent = name; G.append(h);
       part.forEach(i => { const f = card(i); $('figcaption', f).textContent = (i.cap || '').replace(SPACE_RE, ''); G.append(f); });
     });
-    else list.forEach(i => G.append(card(i)));
+    if (!grouped) list.forEach(i => G.append(card(i)));
     if (!list.length){ const p = document.createElement('p'); p.className = 'empty'; p.style.gridColumn = '1/-1'; p.textContent = t==='video' ? '영상이 곧 올라옵니다.' : '사진이 곧 올라옵니다.'; G.append(p); }
   });
 }
