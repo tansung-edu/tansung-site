@@ -1322,9 +1322,10 @@ slots(); render(); route();
 }
 
 /* 관리자 화면에서 올린 현장 사진 불러오기 */
+const CAP_FIX = {my1aayrac04yh: '교회 · 교회행사'};  // 저장본(출장지_수정본) 이름 반영
 fetch('/api/photos', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(a => {
   if (!Array.isArray(a) || !a.length) return;
-  a.slice().reverse().forEach(p => { if (p && /^[a-z0-9]+$/.test(p.id)) S.items.unshift({type: 'image', cat: p.cat, cap: p.cap || '', url: '/api/photo/' + p.id}); });
+  a.slice().reverse().forEach(p => { if (p && /^[a-z0-9]+$/.test(p.id)) S.items.unshift({type: 'image', cat: p.cat, cap: CAP_FIX[p.id] || p.cap || '', url: '/api/photo/' + p.id}); });
   render();
 }).catch(() => {});
 
