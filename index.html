@@ -129,6 +129,10 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .vgrid .ctl button{min-height:32px;padding:0 8px;font-size:12px}
 .item figcaption{padding:10px 14px;font-size:15px}
 .item figcaption:empty{display:none}
+.grid.grouped{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.grid.grouped .item figcaption{padding:8px 10px;font-size:13px}
+.grid.grouped .gh{grid-column:1/-1;margin:18px 0 0;font-size:19px;font-weight:700}
+.grid.grouped .gh:first-child{margin-top:0}
 .empty{color:var(--mute);padding:28px;border:1.5px dashed var(--line);border-radius:14px;text-align:center;margin-top:22px}
 /* contact */
 .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
@@ -533,7 +537,7 @@ a.ytc:hover .ytp{filter:brightness(1.15)}
     <div id="adPhotos" hidden>
       <h3 style="margin-top:26px">현장 사진 올리기</h3>
       <p>분야를 고르고, 사진 밑에 보일 장소·단체 이름을 적은 뒤 사진을 고르면 바로 홈페이지에 올라가요. 사진은 JPG·PNG·HEIC 모두 되고, 여러 장도 한 번에 올릴 수 있어요. 얼굴이 크게 나온 사진은 올리기 전에 모자이크해 주세요.</p>
-      <div class="ad-row"><div><label for="phCat">분야</label><select id="phCat"></select></div><div><label for="phCap">장소·단체 이름</label><input type="text" id="phCap" maxlength="80" placeholder="예: 구덕청소년수련관"></div></div>
+      <div class="ad-row"><div><label for="phCat">분야</label><select id="phCat"></select></div><div><label for="phCap">장소·단체 이름</label><input type="text" id="phCap" maxlength="80" placeholder="예: 학교 · ○○중학교 (학교·기업·수련관·교회·축제·캠프·기타)"></div></div>
       <div class="ad-btns"><button type="button" id="phPick">사진 고르기</button></div>
       <div id="phMsg" role="status" style="margin-top:10px;font-weight:700;min-height:1.2em"></div>
       <div id="phList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:12px"></div>
@@ -945,7 +949,7 @@ a.ytc:hover .ytp{filter:brightness(1.15)}
 </main>
 <footer><div class="wrap foot"><span>© 탄성 TANSUNG · 과학 · 교육 · 체험</span><span class="sns-foot"><a class="ico sns-youtube" data-link="youtube" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"></rect><path d="M10 9l5 3-5 3z" fill="#fff"></path></svg><span>유튜브</span></a><a class="ico sns-blog" data-link="blog" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="16" rx="4" fill="currentColor"></rect><path d="M8 7v8h3.2c1.6 0 2.6-.8 2.6-2.2 0-1-.6-1.6-1.4-1.8.6-.3 1-.8 1-1.6C13.4 7.7 12.5 7 11 7zm1.8 1.5h1.1c.6 0 .9.3.9.8s-.3.8-.9.8H9.8zm0 3h1.3c.7 0 1 .3 1 .9s-.3.9-1 .9H9.8z" fill="#fff"></path><path d="M10 19l2 2.5 2-2.5z" fill="currentColor"></path></svg><span>블로그</span></a><a class="ico sns-instagram" data-link="instagram" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.2"></rect><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"></circle><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"></circle></svg><span>인스타그램</span></a></span></div></footer>
 </div>
-<script id="state" type="application/json">{"slots":{"laser":"/assets/1e20f20ca32ac86105003e6fe245de0f.jpg","star":"/assets/b9b1ace0cd2db21b40a93b185a9805cc.jpg","farm":"/assets/ed5bc372500d8cb39105c336e5b29387.jpg","heroPoster":"/assets/5bce330d515ae25060685fbc97c75b81.jpg","laserBg":"/assets/eede343cf61f8ab444758a2cfd039430.jpg","career":"/assets/49d33a2fab6d828ed47edb5bded4de0b.jpg"},"items":[{"type":"video","cat":"laser","cap":"탄성 레이저 서바이벌 홍보영상","url":"/assets/7788e9925ef2dada03e9986acd01377e.mp4"},{"type":"video","cat":"laser","cap":"삼성중학교 체육대회 ","url":"/assets/d7cbdf415c16e456e68ffa773ecb9956.mp4"},{"type":"video","cat":"laser","cap":"영동청소년 어울림마당","url":"/assets/e734c7e40badef044693c42e0d496d32.mp4"},{"type":"image","cat":"star","cap":"망원경으로 본 밤하늘","url":"/assets/5a15fefbdea8e73a4f889a966798640b.jpg"},{"type":"image","cat":"farm","cap":"탁상형 스마트팜 재배기","url":"/assets/9e04bc5c55922c44437e9159330ec276.jpg"},{"type":"image","cat":"farm","cap":"재배기에서 자라는 채소","url":"/assets/5fde50fbc8948a097f016aa2c130c762.jpg"},{"type":"image","cat":"farm","cap":"실내 스마트팜 캐비닛","url":"/assets/683cbecbbcd147622943f34afba7ec45.jpg"},{"type":"image","cat":"farm","cap":"수직 수경재배 시설","url":"/assets/ac181723bc932fde4dbc774c50cd8893.jpg"},{"type":"video","cat":"laser","cap":"황간 동아리축제 현장","url":"/assets/dbd6a707fc3bfd7af319dd03f5d4cb28.mp4"},{"type":"video","cat":"laser","cap":"겨울에도 뛰는 레이저 서바이벌","url":"/assets/ff8774e1635b20b681ec1f06f40fd7e8.mp4"},{"type":"video","cat":"laser","cap":"서바이벌 1인칭 시점","url":"/assets/d8c36ce4a5030e3b7dcd8b78eac848ab.mp4"},{"type":"video","cat":"laser","cap":"체육관에서 신나게 달리는 서바이벌","url":"/assets/28a1ce0766b3808314665e7321e37b4b.mp4"},{"type":"video","cat":"laser","cap":"엄마, 나도 뛰고 싶어","url":"/assets/8886b6464c7ed156267a43c988f3f249.mp4"},{"type":"image","cat":"laser","cap":"구덕청소년수련관","url":"/assets/fef5cc7448b106f954d5d7e298482163.jpg"},{"type":"image","cat":"laser","cap":"브니엘 학교","url":"/assets/4e3bb853a2fd7dfc11b396e52009464d.jpg"}],"heroList":["/assets/0a55c4fd4b220f6133701b29b908f9f0.mp4","/assets/d7cbdf415c16e456e68ffa773ecb9956.mp4","/assets/e734c7e40badef044693c42e0d496d32.mp4"],"links":{"instagram":"https://www.instagram.com/tansung_survival/","blog":"https://blog.naver.com/tansung2026"},"lecturers":[{"name":"박근일 작가","role":"말투 강연가","url":"https://dreamtime-homepage.vercel.app/","logo":"/assets/0b406db5f12297ee57986267e2172aec.jpg"},{"name":"조청현 정보관","role":"부산청 치안정보과 협력계 정보관(현)","url":"","logo":"/assets/8a21f4813aee28dbabd40683e9a2f942.jpg"}],"partners":[{"name":"스페이스이음","url":"https://spaceeum.kr","logo":"/assets/718b2776216448d8289a662e541eb04f.png"},{"name":"올치 그로우","url":"http://funcoop.kr/","logo":"/assets/9e9cac26b10af29530835e1f5daf97b7.png"},{"name":"천문학부산지부","url":"","logo":""}],"schedule":[{"d":"2026-12-19","c":"laser","t":"영동 청소년센터","time":"오전 11시"},{"d":"2026-12-22","c":"laser","t":"점동중 TS","time":"오전 9시"},{"d":"2026-12-25","e":"2026-12-26","c":"laser","t":"피아크","time":"오전 9시 시작"},{"d":"2027-01-05","c":"laser","t":"오륜정보학교"},{"d":"2027-02-27","c":"farm","t":"어린이 스마트팜 교육","time":"스페이스이음 · 예정"}]}</script>
+<script id="state" type="application/json">{"slots":{"laser":"/assets/1e20f20ca32ac86105003e6fe245de0f.jpg","star":"/assets/b9b1ace0cd2db21b40a93b185a9805cc.jpg","farm":"/assets/ed5bc372500d8cb39105c336e5b29387.jpg","heroPoster":"/assets/5bce330d515ae25060685fbc97c75b81.jpg","laserBg":"/assets/eede343cf61f8ab444758a2cfd039430.jpg","career":"/assets/49d33a2fab6d828ed47edb5bded4de0b.jpg"},"items":[{"type":"video","cat":"laser","cap":"탄성 레이저 서바이벌 홍보영상","url":"/assets/7788e9925ef2dada03e9986acd01377e.mp4"},{"type":"video","cat":"laser","cap":"삼성중학교 체육대회 ","url":"/assets/d7cbdf415c16e456e68ffa773ecb9956.mp4"},{"type":"video","cat":"laser","cap":"영동청소년 어울림마당","url":"/assets/e734c7e40badef044693c42e0d496d32.mp4"},{"type":"image","cat":"star","cap":"망원경으로 본 밤하늘","url":"/assets/5a15fefbdea8e73a4f889a966798640b.jpg"},{"type":"image","cat":"farm","cap":"탁상형 스마트팜 재배기","url":"/assets/9e04bc5c55922c44437e9159330ec276.jpg"},{"type":"image","cat":"farm","cap":"재배기에서 자라는 채소","url":"/assets/5fde50fbc8948a097f016aa2c130c762.jpg"},{"type":"image","cat":"farm","cap":"실내 스마트팜 캐비닛","url":"/assets/683cbecbbcd147622943f34afba7ec45.jpg"},{"type":"image","cat":"farm","cap":"수직 수경재배 시설","url":"/assets/ac181723bc932fde4dbc774c50cd8893.jpg"},{"type":"video","cat":"laser","cap":"황간 동아리축제 현장","url":"/assets/dbd6a707fc3bfd7af319dd03f5d4cb28.mp4"},{"type":"video","cat":"laser","cap":"겨울에도 뛰는 레이저 서바이벌","url":"/assets/ff8774e1635b20b681ec1f06f40fd7e8.mp4"},{"type":"video","cat":"laser","cap":"서바이벌 1인칭 시점","url":"/assets/d8c36ce4a5030e3b7dcd8b78eac848ab.mp4"},{"type":"video","cat":"laser","cap":"체육관에서 신나게 달리는 서바이벌","url":"/assets/28a1ce0766b3808314665e7321e37b4b.mp4"},{"type":"video","cat":"laser","cap":"엄마, 나도 뛰고 싶어","url":"/assets/8886b6464c7ed156267a43c988f3f249.mp4"}],"heroList":["/assets/0a55c4fd4b220f6133701b29b908f9f0.mp4","/assets/d7cbdf415c16e456e68ffa773ecb9956.mp4","/assets/e734c7e40badef044693c42e0d496d32.mp4"],"links":{"instagram":"https://www.instagram.com/tansung_survival/","blog":"https://blog.naver.com/tansung2026"},"lecturers":[{"name":"박근일 작가","role":"말투 강연가","url":"https://dreamtime-homepage.vercel.app/","logo":"/assets/0b406db5f12297ee57986267e2172aec.jpg"},{"name":"조청현 정보관","role":"부산청 치안정보과 협력계 정보관(현)","url":"","logo":"/assets/8a21f4813aee28dbabd40683e9a2f942.jpg"}],"partners":[{"name":"스페이스이음","url":"https://spaceeum.kr","logo":"/assets/718b2776216448d8289a662e541eb04f.png"},{"name":"올치 그로우","url":"http://funcoop.kr/","logo":"/assets/9e9cac26b10af29530835e1f5daf97b7.png"},{"name":"천문학부산지부","url":"","logo":""}],"schedule":[{"d":"2026-12-19","c":"laser","t":"영동 청소년센터","time":"오전 11시"},{"d":"2026-12-22","c":"laser","t":"점동중 TS","time":"오전 9시"},{"d":"2026-12-25","e":"2026-12-26","c":"laser","t":"피아크","time":"오전 9시 시작"},{"d":"2027-01-05","c":"laser","t":"오륜정보학교"},{"d":"2027-02-27","c":"farm","t":"어린이 스마트팜 교육","time":"스페이스이음 · 예정"}]}</script>
 <script id="main">
 {
 const PRISTINE = document.getElementById('app').outerHTML;
@@ -1092,13 +1096,24 @@ function cardList(sel, key, emptyText){
   });
   if (!L.length){ const e = document.createElement('p'); e.className = 'empty'; e.style.gridColumn = '1/-1'; e.textContent = emptyText; G.append(e); }
 }
+const SPACES = ['학교','기업','수련관','교회','축제·캠프','기타'];
+const SPACE_RE = /^(학교|기업|수련관|교회|축제·캠프|기타)\s*·\s*/;
 function render(){
   partners();
   $$('[data-gal]').forEach(G => {
     const k = G.dataset.gal, t = G.dataset.type;
     const list = S.items.filter(i => i.cat===k && (i.type===t || (t==='video' && i.type==='yt')));
     G.textContent = '';
-    list.forEach(i => G.append(card(i)));
+    /* 설명이 "학교 · ○○중학교" 형식이면 공간별로 나눠서 보여줘요 */
+    const grouped = t==='image' && list.some(i => SPACE_RE.test(i.cap || ''));
+    G.classList.toggle('grouped', grouped);
+    if (grouped) SPACES.forEach(name => {
+      const part = list.filter(i => ((i.cap || '').match(SPACE_RE) || [0,'기타'])[1] === name);
+      if (!part.length) return;
+      const h = document.createElement('h3'); h.className = 'gh'; h.textContent = name; G.append(h);
+      part.forEach(i => { const f = card(i); $('figcaption', f).textContent = (i.cap || '').replace(SPACE_RE, ''); G.append(f); });
+    });
+    else list.forEach(i => G.append(card(i)));
     if (!list.length){ const p = document.createElement('p'); p.className = 'empty'; p.style.gridColumn = '1/-1'; p.textContent = t==='video' ? '영상이 곧 올라옵니다.' : '사진이 곧 올라옵니다.'; G.append(p); }
   });
 }
